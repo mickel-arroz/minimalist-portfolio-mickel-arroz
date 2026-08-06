@@ -1,478 +1,145 @@
 ---
 import Layout from '@/layouts/Layout.astro';
-import { basics, certificates as rawCertificates } from '@cv';
+import { cvEs, cvEn } from '@cv';
 import { CertificateType } from '@/enums/cvTypes';
 
 import Section from '@/components/Section.astro';
 import ExternalLink from '@/icons/general/external-link.astro';
+import T from '@/components/i18n/T.astro';
 import { SKILLS_ICONS } from '@/records.astro';
 import { validateHighlight } from '@/services/validateHighliht';
 import KeyboardManager from '@/components/KeyboardManager.astro';
 import DownloadButton from '@/components/DownloadButton.astro';
 import CertificateModal from '@/components/modals/CertificateModal.astro';
 
-const { name } = basics;
+const { name } = cvEs.basics;
 
-// Forzar el tipo completo del enum aunque el conjunto de datos actual no contenga todas las variantes.
-const certificates = rawCertificates as typeof rawCertificates & {
-  0?: { type: CertificateType }; // asegura inferencia del enum completo
-};
+const certificatesEs = cvEs.certificates;
+const certificatesEn = cvEn.certificates;
 
-const primaryLength = certificates.filter(
-  (certificate) =>
-    (certificate.type as CertificateType) === CertificateType.Primary
-).length;
+const countByType = (type: CertificateType) =>
+  certificatesEs.filter((c) => (c.type as CertificateType) === type).length;
 
-const secondaryLength = certificates.filter(
-  (certificate) =>
-    (certificate.type as CertificateType) === CertificateType.Secondary
-).length;
-
-const languageLength = certificates.filter(
-  (certificate) =>
-    (certificate.type as CertificateType) === CertificateType.Language
-).length;
-
-const knowledgeLength = certificates.filter(
-  (certificate) =>
-    (certificate.type as CertificateType) === CertificateType.Knowledge
-).length;
+const groups = [
+  {
+    type: CertificateType.Primary,
+    titleEs: 'Certificados Principales',
+    titleKey: 'all.certificates.primary',
+  },
+  {
+    type: CertificateType.Language,
+    titleEs: 'Certificados de Idiomas',
+    titleKey: 'all.certificates.language',
+  },
+  {
+    type: CertificateType.Secondary,
+    titleEs: 'Certificados Blandos',
+    titleKey: 'all.certificates.secondary',
+  },
+  {
+    type: CertificateType.Knowledge,
+    titleEs: 'Certificados de Conocimientos',
+    titleKey: 'all.certificates.knowledge',
+  },
+].filter((g) => countByType(g.type) > 0);
 ---
 
 <Layout title=`Certificados - ${name}`>
   <main class="section__main">
     {
-      primaryLength ? (
-        <Section title="Certificados Principales">
+      groups.map((group) => (
+        <Section title={group.titleEs} titleKey={group.titleKey}>
           <ul class="section__list">
-            {certificates.map(
-              (
-                {
-                  name,
-                  url,
-                  type,
-                  date,
-                  issuer,
-                  summary,
-                  details,
-                  issuerUrl,
-                  highlights,
-                }: {
-                  name: string;
-                  url: string;
-                  type: CertificateType;
-                  date: string;
-                  issuer: string;
-                  summary: string;
-                  details?: string;
-                  issuerUrl: string | null;
-                  highlights: string[];
-                },
-                index: number
-              ) => {
-                if (type === CertificateType.Primary) {
-                  const startYear = new Date(date).getFullYear();
-                  const startMonth = new Date(date).getMonth() + 1;
-
-                  return (
-                    <li class="list__element">
-                      <article class="element__card">
-                        <header class="element__card__header">
-                          <div class="header__flex-title">
-                            <span
-                              class="card__link--title"
-                              title={`Ver detalles de ${name}`}
-                              data-modal-open={
-                                details ? `modal-cert-${index}` : undefined
-                              }
-                            >
-                              <h3 class="card__title">
-                                {name}
-                                <div class="title__externalLink">
-                                  <ExternalLink />
-                                </div>
-                              </h3>
+            {certificatesEs.map((es, index) => {
+              if ((es.type as CertificateType) !== group.type) return null;
+              const en = certificatesEn[index];
+              const { url, date, issuer, issuerUrl } = es;
+              const startYear = new Date(date).getFullYear();
+              const startMonth = new Date(date).getMonth() + 1;
+              return (
+                <li class="list__element">
+                  <article class="element__card">
+                    <header class="element__card__header">
+                      <div class="header__flex-title">
+                        <span
+                          class="card__link--title"
+                          title="Ver detalles"
+                          data-i18n-title-key="modal.viewDetailsOf"
+                          data-modal-open={
+                            es.details ? `modal-cert-${index}` : undefined
+                          }
+                        >
+                          <h3 class="card__title">
+                            <T es={es.name} en={en.name} />
+                            <div class="title__externalLink">
+                              <ExternalLink />
+                            </div>
+                          </h3>
+                        </span>
+                        <a
+                          class="card__link--entity"
+                          href={issuerUrl}
+                          target="_blank"
+                          title="Ir a la página del emisor"
+                          aria-label="Ir a la página del emisor"
+                          data-i18n-title-key="modal.viewOrg"
+                          data-i18n-aria-key="modal.viewOrg"
+                          rel="noopener noreferrer"
+                        >
+                          <h4 class="card__entity">
+                            <T es={issuer} en={en.issuer} />
+                          </h4>
+                        </a>
+                      </div>
+                      <time class="card__date">
+                        {startMonth}/{startYear}
+                      </time>
+                    </header>
+                    <footer class="card__footer">
+                      <T
+                        tag="p"
+                        class="card__summary"
+                        es={es.summary}
+                        en={en.summary}
+                        html
+                      />
+                      <div class="footer__list">
+                        {es.highlights.map((highlight, i) => {
+                          const iconName = validateHighlight(highlight);
+                          let IconFinal;
+                          const Icon =
+                            SKILLS_ICONS[iconName] !== undefined
+                              ? (IconFinal = SKILLS_ICONS[iconName])
+                              : (IconFinal = SKILLS_ICONS['Generic']);
+                          return (
+                            <span class="footer__list__element">
+                              {IconFinal && <Icon />}
+                              <T
+                                es={highlight}
+                                en={en.highlights[i] ?? highlight}
+                              />
                             </span>
-                            <a
-                              class="card__link--entity"
-                              href={issuerUrl}
-                              target="_blank"
-                              title={`Ir a la pagina de ${issuer}`}
-                              rel="noopener noreferrer"
-                            >
-                              <h4 class="card__entity">{issuer}</h4>
-                            </a>
-                          </div>
-                          <time class="card__date">
-                            {startMonth}/{startYear}
-                          </time>
-                        </header>
-                        <footer class="card__footer">
-                          <p class="card__summary" set:html={summary} />
-                          <div class="footer__list">
-                            {highlights.map((highlight) => {
-                              const iconName = validateHighlight(highlight);
-
-                              let IconFinal;
-                              const Icon =
-                                SKILLS_ICONS[iconName] !== undefined
-                                  ? (IconFinal = SKILLS_ICONS[iconName])
-                                  : (IconFinal = SKILLS_ICONS['Generic']);
-                              return (
-                                <span class="footer__list__element">
-                                  {IconFinal && <Icon />}
-                                  {highlight}
-                                </span>
-                              );
-                            })}
-                          </div>
-                        </footer>
-                      </article>
-                      {details && (
-                        <CertificateModal
-                          id={`modal-cert-${index}`}
-                          name={name}
-                          url={url}
-                          date={date}
-                          issuer={issuer}
-                          issuerUrl={issuerUrl}
-                          details={details}
-                          highlights={highlights}
-                        />
-                      )}
-                    </li>
-                  );
-                }
-              }
-            )}
+                          );
+                        })}
+                      </div>
+                    </footer>
+                  </article>
+                  {es.details && (
+                    <CertificateModal
+                      id={`modal-cert-${index}`}
+                      es={es}
+                      en={en}
+                      url={url}
+                      date={date}
+                      issuerUrl={issuerUrl}
+                    />
+                  )}
+                </li>
+              );
+            })}
           </ul>
         </Section>
-      ) : null
-    }
-
-    {
-      languageLength ? (
-        <Section title="Certificados de Idiomas">
-          <ul class="section__list">
-            {certificates.map(
-              (
-                {
-                  name,
-                  url,
-                  type,
-                  date,
-                  issuer,
-                  summary,
-                  details,
-                  issuerUrl,
-                  highlights,
-                }: {
-                  name: string;
-                  url: string;
-                  type: CertificateType;
-                  date: string;
-                  issuer: string;
-                  summary: string;
-                  details?: string;
-                  issuerUrl: string | null;
-                  highlights: string[];
-                },
-                index: number
-              ) => {
-                if (type === CertificateType.Language) {
-                  const startYear = new Date(date).getFullYear();
-                  const startMonth = new Date(date).getMonth() + 1;
-
-                  return (
-                    <li class="list__element">
-                      <article class="element__card">
-                        <header class="element__card__header">
-                          <div class="header__flex-title">
-                            <span
-                              class="card__link--title"
-                              title={`Ver detalles de ${name}`}
-                              data-modal-open={
-                                details ? `modal-cert-${index}` : undefined
-                              }
-                            >
-                              <h3 class="card__title">
-                                {name}
-                                <div class="title__externalLink">
-                                  <ExternalLink />
-                                </div>
-                              </h3>
-                            </span>
-                            <a
-                              class="card__link--entity"
-                              href={issuerUrl}
-                              target="_blank"
-                              title={`Ir a la pagina de ${issuer}`}
-                              rel="noopener noreferrer"
-                            >
-                              <h4 class="card__entity">{issuer}</h4>
-                            </a>
-                          </div>
-                          <time class="card__date">
-                            {startMonth}/{startYear}
-                          </time>
-                        </header>
-                        <footer class="card__footer">
-                          <p class="card__summary" set:html={summary} />
-                          <div class="footer__list">
-                            {highlights.map((highlight) => {
-                              const iconName = validateHighlight(highlight);
-
-                              let IconFinal;
-                              const Icon =
-                                SKILLS_ICONS[iconName] !== undefined
-                                  ? (IconFinal = SKILLS_ICONS[iconName])
-                                  : (IconFinal = SKILLS_ICONS['Generic']);
-                              return (
-                                <span class="footer__list__element">
-                                  {IconFinal && <Icon />}
-                                  {highlight}
-                                </span>
-                              );
-                            })}
-                          </div>
-                        </footer>
-                      </article>
-                      {details && (
-                        <CertificateModal
-                          id={`modal-cert-${index}`}
-                          name={name}
-                          url={url}
-                          date={date}
-                          issuer={issuer}
-                          issuerUrl={issuerUrl}
-                          details={details}
-                          highlights={highlights}
-                        />
-                      )}
-                    </li>
-                  );
-                }
-              }
-            )}
-          </ul>
-        </Section>
-      ) : null
-    }
-    {
-      secondaryLength ? (
-        <Section title="Certificados Blandos">
-          <ul class="section__list">
-            {certificates.map(
-              (
-                {
-                  name,
-                  url,
-                  type,
-                  date,
-                  issuer,
-                  summary,
-                  details,
-                  issuerUrl,
-                  highlights,
-                }: {
-                  name: string;
-                  url: string;
-                  type: CertificateType;
-                  date: string;
-                  issuer: string;
-                  summary: string;
-                  details?: string;
-                  issuerUrl: string | null;
-                  highlights: string[];
-                },
-                index: number
-              ) => {
-                if (type === CertificateType.Secondary) {
-                  const startYear = new Date(date).getFullYear();
-                  const startMonth = new Date(date).getMonth() + 1;
-
-                  return (
-                    <li class="list__element">
-                      <article class="element__card">
-                        <header class="element__card__header">
-                          <div class="header__flex-title">
-                            <span
-                              class="card__link--title"
-                              title={`Ver detalles de ${name}`}
-                              data-modal-open={
-                                details ? `modal-cert-${index}` : undefined
-                              }
-                            >
-                              <h3 class="card__title">
-                                {name}
-                                <div class="title__externalLink">
-                                  <ExternalLink />
-                                </div>
-                              </h3>
-                            </span>
-                            <a
-                              class="card__link--entity"
-                              href={issuerUrl}
-                              target="_blank"
-                              title={`Ir a la pagina de ${issuer}`}
-                              rel="noopener noreferrer"
-                            >
-                              <h4 class="card__entity">{issuer}</h4>
-                            </a>
-                          </div>
-                          <time class="card__date">
-                            {startMonth}/{startYear}
-                          </time>
-                        </header>
-                        <footer class="card__footer">
-                          <p class="card__summary" set:html={summary} />
-                          <div class="footer__list">
-                            {highlights.map((highlight) => {
-                              const iconName = validateHighlight(highlight);
-
-                              let IconFinal;
-                              const Icon =
-                                SKILLS_ICONS[iconName] !== undefined
-                                  ? (IconFinal = SKILLS_ICONS[iconName])
-                                  : (IconFinal = SKILLS_ICONS['Generic']);
-                              return (
-                                <span class="footer__list__element">
-                                  {IconFinal && <Icon />}
-                                  {highlight}
-                                </span>
-                              );
-                            })}
-                          </div>
-                        </footer>
-                      </article>
-                      {details && (
-                        <CertificateModal
-                          id={`modal-cert-${index}`}
-                          name={name}
-                          url={url}
-                          date={date}
-                          issuer={issuer}
-                          issuerUrl={issuerUrl}
-                          details={details}
-                          highlights={highlights}
-                        />
-                      )}
-                    </li>
-                  );
-                }
-              }
-            )}
-          </ul>
-        </Section>
-      ) : null
-    }
-    {
-      knowledgeLength ? (
-        <Section title="Certificados de Conocimientos">
-          <ul class="section__list">
-            {certificates.map(
-              (
-                {
-                  name,
-                  url,
-                  type,
-                  date,
-                  issuer,
-                  summary,
-                  details,
-                  issuerUrl,
-                  highlights,
-                }: {
-                  name: string;
-                  url: string;
-                  type: CertificateType;
-                  date: string;
-                  issuer: string;
-                  summary: string;
-                  details?: string;
-                  issuerUrl: string | null;
-                  highlights: string[];
-                },
-                index: number
-              ) => {
-                if (type === CertificateType.Knowledge) {
-                  const startYear = new Date(date).getFullYear();
-                  const startMonth = new Date(date).getMonth() + 1;
-
-                  return (
-                    <li class="list__element">
-                      <article class="element__card">
-                        <header class="element__card__header">
-                          <div class="header__flex-title">
-                            <span
-                              class="card__link--title"
-                              title={`Ver detalles de ${name}`}
-                              data-modal-open={
-                                details ? `modal-cert-${index}` : undefined
-                              }
-                            >
-                              <h3 class="card__title">
-                                {name}
-                                <div class="title__externalLink">
-                                  <ExternalLink />
-                                </div>
-                              </h3>
-                            </span>
-                            <a
-                              class="card__link--entity"
-                              href={issuerUrl}
-                              target="_blank"
-                              title={`Ir a la pagina de ${issuer}`}
-                              rel="noopener noreferrer"
-                            >
-                              <h4 class="card__entity">{issuer}</h4>
-                            </a>
-                          </div>
-                          <time class="card__date">
-                            {startMonth}/{startYear}
-                          </time>
-                        </header>
-                        <footer class="card__footer">
-                          <p class="card__summary" set:html={summary} />
-                          <div class="footer__list">
-                            {highlights.map((highlight) => {
-                              const iconName = validateHighlight(highlight);
-
-                              let IconFinal;
-                              const Icon =
-                                SKILLS_ICONS[iconName] !== undefined
-                                  ? (IconFinal = SKILLS_ICONS[iconName])
-                                  : (IconFinal = SKILLS_ICONS['Generic']);
-                              return (
-                                <span class="footer__list__element">
-                                  {IconFinal && <Icon />}
-                                  {highlight}
-                                </span>
-                              );
-                            })}
-                          </div>
-                        </footer>
-                      </article>
-                      {details && (
-                        <CertificateModal
-                          id={`modal-cert-${index}`}
-                          name={name}
-                          url={url}
-                          date={date}
-                          issuer={issuer}
-                          issuerUrl={issuerUrl}
-                          details={details}
-                          highlights={highlights}
-                        />
-                      )}
-                    </li>
-                  );
-                }
-              }
-            )}
-          </ul>
-        </Section>
-      ) : null
+      ))
     }
   </main>
 

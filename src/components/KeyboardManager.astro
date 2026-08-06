@@ -1,5 +1,6 @@
 ---
 import { basics } from "@cv";
+import T from "@/components/i18n/T.astro";
 
 const { profiles } = basics;
 
@@ -45,8 +46,7 @@ const profilesInfo = profiles.map(({ network, url }) => {
   const firstLetter = network[0].toUpperCase();
   return {
     id: network,
-    section: "Social",
-    title: `Visitar ${network}`,
+    network,
     url,
     icon,
     hotkey: `ctrl+${firstLetter}`,
@@ -55,9 +55,12 @@ const profilesInfo = profiles.map(({ network, url }) => {
 ---
 
 <footer class="keyboard">
-  Presiona <kbd class="keyboard__key">Ctrl</kbd> + <kbd class="keyboard__key"
-    >K</kbd
-  > para abrir la terminal de comandos.
+  <T
+    tag="span"
+    html
+    es={`Presiona <kbd class="keyboard__key">Ctrl</kbd> + <kbd class="keyboard__key">K</kbd> para abrir la terminal de comandos.`}
+    en={`Press <kbd class="keyboard__key">Ctrl</kbd> + <kbd class="keyboard__key">K</kbd> to open the command terminal.`}
+  />
 </footer>
 
 <ninja-keys
@@ -69,6 +72,8 @@ const profilesInfo = profiles.map(({ network, url }) => {
 
 <script>
   import "ninja-keys";
+  import { ui } from "@/i18n/ui";
+  import { getLang, applyLang } from "@/i18n/client";
 
   let enabled = false;
 
@@ -103,103 +108,138 @@ const profilesInfo = profiles.map(({ network, url }) => {
     };
   };
 
-  const ninja = document.querySelector("ninja-keys");
+  const ICONS = {
+    cv: `<svg style="margin-right: 1rem" xmlns="http://www.w3.org/2000/svg"  width="20"  height="20"  viewBox="0 0 24 24"  fill="none"  stroke="currentColor"  stroke-width="1.25"  stroke-linecap="round"  stroke-linejoin="round"  class="icon icon-tabler icons-tabler-outline icon-tabler-file-cv"><path stroke="none" d="M0 0h24v24H0z" fill="none"/><path d="M14 3v4a1 1 0 0 0 1 1h4" /><path d="M17 21h-10a2 2 0 0 1 -2 -2v-14a2 2 0 0 1 2 -2h7l5 5v11a2 2 0 0 1 -2 2z" /><path d="M11 12.5a1.5 1.5 0 0 0 -3 0v3a1.5 1.5 0 0 0 3 0" /><path d="M13 11l1.5 6l1.5 -6" /></svg>`,
+    print: `<svg style="margin-right: 1rem" xmlns="http://www.w3.org/2000/svg"  width="20"  height="20"  viewBox="0 0 24 24"  fill="none"  stroke="currentColor"  stroke-width="1"  stroke-linecap="round"  stroke-linejoin="round"  class="icon icon-tabler icons-tabler-outline icon-tabler-printer"><path stroke="none" d="M0 0h24v24H0z" fill="none"/><path d="M17 17h2a2 2 0 0 0 2 -2v-4a2 2 0 0 0 -2 -2h-14a2 2 0 0 0 -2 2v4a2 2 0 0 0 2 2h2" /><path d="M17 9v-4a2 2 0 0 0 -2 -2h-6a2 2 0 0 0 -2 2v4" /><path d="M7 13m0 2a2 2 0 0 1 2 -2h6a2 2 0 0 1 2 2v4a2 2 0 0 1 -2 2h-6a2 2 0 0 1 -2 -2z" /></svg>`,
+    cert: `<svg style="margin-right: 1rem"  xmlns="http://www.w3.org/2000/svg"  width="20"  height="20"  viewBox="0 0 24 24"  fill="none"  stroke="currentColor"  stroke-width="1.25"  stroke-linecap="round"  stroke-linejoin="round"  class="icon icon-tabler icons-tabler-outline icon-tabler-certificate"><path stroke="none" d="M0 0h24v24H0z" fill="none"/><path d="M15 15m-3 0a3 3 0 1 0 6 0a3 3 0 1 0 -6 0" /><path d="M13 17.5v4.5l2 -1.5l2 1.5v-4.5" /><path d="M10 19h-5a2 2 0 0 1 -2 -2v-10c0 -1.1 .9 -2 2 -2h14a2 2 0 0 1 2 2v10a2 2 0 0 1 -1 1.73" /><path d="M6 9l12 0" /><path d="M6 12l3 0" /><path d="M6 15l2 0" /></svg>`,
+    exp: `<svg style="margin-right: 1rem"  xmlns="http://www.w3.org/2000/svg"  width="20"  height="20"  viewBox="0 0 24 24"  fill="none"  stroke="currentColor"  stroke-width="1.5"  stroke-linecap="round"  stroke-linejoin="round"  class="icon icon-tabler icons-tabler-outline icon-tabler-briefcase-2"><path stroke="none" d="M0 0h24v24H0z" fill="none"/><path d="M3 9a2 2 0 0 1 2 -2h14a2 2 0 0 1 2 2v9a2 2 0 0 1 -2 2h-14a2 2 0 0 1 -2 -2v-9z" /><path d="M8 7v-2a2 2 0 0 1 2 -2h4a2 2 0 0 1 2 2v2" /></svg>`,
+    proj: `<svg style="margin-right: 1rem" xmlns="http://www.w3.org/2000/svg"  width="20"  height="20"  viewBox="0 0 24 24"  fill="none"  stroke="currentColor"  stroke-width="1.5"  stroke-linecap="round"  stroke-linejoin="round"  class="icon icon-tabler icons-tabler-outline icon-tabler-code"><path stroke="none" d="M0 0h24v24H0z" fill="none"/><path d="M7 8l-4 4l4 4" /><path d="M17 8l4 4l-4 4" /><path d="M14 4l-4 16" /></svg>`,
+    theme: `<svg style="margin-right: 1rem" xmlns="http://www.w3.org/2000/svg"  width="22"  height="22"  viewBox="0 0 24 24"  fill="none"  stroke="currentColor"  stroke-width="1.5"  stroke-linecap="round"  stroke-linejoin="round"  class="icon icon-tabler icons-tabler-outline icon-tabler-sun-moon"><path stroke="none" d="M0 0h24v24H0z" fill="none"/><path d="M9.173 14.83a4 4 0 1 1 5.657 -5.657" /><path d="M11.294 12.707l.174 .247a7.5 7.5 0 0 0 8.845 2.492a9 9 0 0 1 -14.671 2.914" /><path d="M3 12h1" /><path d="M12 3v1" /><path d="M5.6 5.6l.7 .7" /><path d="M3 21l18 -18" /></svg>`,
+    lang: `<svg style="margin-right: 1rem" xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" class="icon icon-tabler icons-tabler-outline icon-tabler-world"><path stroke="none" d="M0 0h24v24H0z" fill="none"/><path d="M3 12a9 9 0 1 0 18 0a9 9 0 0 0 -18 0" /><path d="M3.6 9h16.8" /><path d="M3.6 15h16.8" /><path d="M11.5 3a17 17 0 0 0 0 18" /><path d="M12.5 3a17 17 0 0 1 0 18" /></svg>`,
+  };
+
+  const ninja = document.querySelector("ninja-keys") as any;
   if (ninja != null) {
-    ninja.addEventListener("click", (event) => {
+    ninja.addEventListener("click", () => {
       enabled = false;
       enableScroll();
     });
     const info = ninja.getAttribute("data-info") ?? "[]";
     const parsedInfo = JSON.parse(info);
-    const data = parsedInfo.map((item: any) => {
-      return {
-        ...item,
+
+    const buildData = (lang: "es" | "en") => {
+      const t = ui[lang];
+      const social = parsedInfo.map((item: any) => ({
+        id: item.id,
+        title: `${t["kbd.visit"]} ${item.network}`,
+        section: t["kbd.social"],
+        icon: item.icon,
+        hotkey: item.hotkey,
         handler: () => {
           enableScroll();
           window.open(item.url, "_blank");
         },
-      };
-    });
+      }));
 
-    ninja.data = [
-      {
-        id: "downloadCV",
-        title: "Descargar CV",
-        hotkey: "Ctrl + Alt + V",
-        icon: `<svg style="margin-right: 1rem" xmlns="http://www.w3.org/2000/svg"  width="20"  height="20"  viewBox="0 0 24 24"  fill="none"  stroke="currentColor"  stroke-width="1.25"  stroke-linecap="round"  stroke-linejoin="round"  class="icon icon-tabler icons-tabler-outline icon-tabler-file-cv"><path stroke="none" d="M0 0h24v24H0z" fill="none"/><path d="M14 3v4a1 1 0 0 0 1 1h4" /><path d="M17 21h-10a2 2 0 0 1 -2 -2v-14a2 2 0 0 1 2 -2h7l5 5v11a2 2 0 0 1 -2 2z" /><path d="M11 12.5a1.5 1.5 0 0 0 -3 0v3a1.5 1.5 0 0 0 3 0" /><path d="M13 11l1.5 6l1.5 -6" /></svg>`,
-        section: "Acciones",
-        handler: () => {
-          const fileUrl = "/CV-Mickel_Arroz.pdf";
-          const link = document.createElement("a");
-          link.href = fileUrl;
-          link.download = "CV-Mickel_Arroz.pdf";
-          enableScroll();
-          link.click();
-          link.remove();
+      return [
+        {
+          id: "downloadCV",
+          title: t["kbd.downloadCV"],
+          hotkey: "Ctrl + Alt + V",
+          icon: ICONS.cv,
+          section: t["kbd.actions"],
+          handler: () => {
+            const fileUrl = `/CV-Mickel_Arroz_${lang}.pdf`;
+            const link = document.createElement("a");
+            link.href = fileUrl;
+            link.download = `CV-Mickel_Arroz_${lang}.pdf`;
+            enableScroll();
+            link.click();
+            link.remove();
+          },
         },
-      },
-      {
-        id: "print",
-        title: "Imprimir Portfolio",
-        hotkey: "Ctrl + Alt + P",
-        icon: `<svg style="margin-right: 1rem"
-  xmlns="http://www.w3.org/2000/svg"  width="20"  height="20"  viewBox="0 0 24 24"  fill="none"  stroke="currentColor"  stroke-width="1"  stroke-linecap="round"  stroke-linejoin="round"  class="icon icon-tabler icons-tabler-outline icon-tabler-printer"><path stroke="none" d="M0 0h24v24H0z" fill="none"/><path d="M17 17h2a2 2 0 0 0 2 -2v-4a2 2 0 0 0 -2 -2h-14a2 2 0 0 0 -2 2v4a2 2 0 0 0 2 2h2" /><path d="M17 9v-4a2 2 0 0 0 -2 -2h-6a2 2 0 0 0 -2 2v4" /><path d="M7 13m0 2a2 2 0 0 1 2 -2h6a2 2 0 0 1 2 2v4a2 2 0 0 1 -2 2h-6a2 2 0 0 1 -2 -2z" /></svg>`,
-        section: "Acciones",
-        handler: () => {
-          enableScroll();
-          printPage("/");
+        {
+          id: "print",
+          title: t["kbd.printPortfolio"],
+          hotkey: "Ctrl + Alt + P",
+          icon: ICONS.print,
+          section: t["kbd.actions"],
+          handler: () => {
+            enableScroll();
+            printPage("/");
+          },
         },
-      },
-      {
-        id: "certificates",
-        title: "Imprimir Certificados",
-        hotkey: "Ctrl + Alt + C",
-        icon: `<svg style="margin-right: 1rem"  xmlns="http://www.w3.org/2000/svg"  width="20"  height="20"  viewBox="0 0 24 24"  fill="none"  stroke="currentColor"  stroke-width="1.25"  stroke-linecap="round"  stroke-linejoin="round"  class="icon icon-tabler icons-tabler-outline icon-tabler-certificate"><path stroke="none" d="M0 0h24v24H0z" fill="none"/><path d="M15 15m-3 0a3 3 0 1 0 6 0a3 3 0 1 0 -6 0" /><path d="M13 17.5v4.5l2 -1.5l2 1.5v-4.5" /><path d="M10 19h-5a2 2 0 0 1 -2 -2v-10c0 -1.1 .9 -2 2 -2h14a2 2 0 0 1 2 2v10a2 2 0 0 1 -1 1.73" /><path d="M6 9l12 0" /><path d="M6 12l3 0" /><path d="M6 15l2 0" /></svg>`,
-        section: "Acciones",
-        handler: () => {
-          enableScroll();
-          printPage("/allCertificates");
+        {
+          id: "certificates",
+          title: t["kbd.printCertificates"],
+          hotkey: "Ctrl + Alt + C",
+          icon: ICONS.cert,
+          section: t["kbd.actions"],
+          handler: () => {
+            enableScroll();
+            printPage("/allCertificates");
+          },
         },
-      },
-      {
-        id: "experience",
-        title: "Imprimir Experiencia",
-        hotkey: "Ctrl + Alt + E",
-        icon: `<svg style="margin-right: 1rem"  xmlns="http://www.w3.org/2000/svg"  width="20"  height="20"  viewBox="0 0 24 24"  fill="none"  stroke="currentColor"  stroke-width="1.5"  stroke-linecap="round"  stroke-linejoin="round"  class="icon icon-tabler icons-tabler-outline icon-tabler-briefcase-2"><path stroke="none" d="M0 0h24v24H0z" fill="none"/><path d="M3 9a2 2 0 0 1 2 -2h14a2 2 0 0 1 2 2v9a2 2 0 0 1 -2 2h-14a2 2 0 0 1 -2 -2v-9z" /><path d="M8 7v-2a2 2 0 0 1 2 -2h4a2 2 0 0 1 2 2v2" /></svg>`,
-        section: "Acciones",
-        handler: () => {
-          enableScroll();
-          printPage("/allExperiences");
+        {
+          id: "experience",
+          title: t["kbd.printExperience"],
+          hotkey: "Ctrl + Alt + E",
+          icon: ICONS.exp,
+          section: t["kbd.actions"],
+          handler: () => {
+            enableScroll();
+            printPage("/allExperiences");
+          },
         },
-      },
-      {
-        id: "projects",
-        title: "Imprimir Proyectos",
-        hotkey: "Ctrl + Alt + P",
-        icon: `<svg style="margin-right: 1rem" xmlns="http://www.w3.org/2000/svg"  width="20"  height="20"  viewBox="0 0 24 24"  fill="none"  stroke="currentColor"  stroke-width="1.5"  stroke-linecap="round"  stroke-linejoin="round"  class="icon icon-tabler icons-tabler-outline icon-tabler-code"><path stroke="none" d="M0 0h24v24H0z" fill="none"/><path d="M7 8l-4 4l4 4" /><path d="M17 8l4 4l-4 4" /><path d="M14 4l-4 16" /></svg>`,
-        section: "Acciones",
-        handler: () => {
-          enableScroll();
-          printPage("/allProjects");
+        {
+          id: "projects",
+          title: t["kbd.printProjects"],
+          hotkey: "Ctrl + Alt + P",
+          icon: ICONS.proj,
+          section: t["kbd.actions"],
+          handler: () => {
+            enableScroll();
+            printPage("/allProjects");
+          },
         },
-      },
-      {
-        id: "theme",
-        title: "Cambiar Tema",
-        hotkey: "Ctrl + Alt + T",
-        icon: `<svg style="margin-right: 1rem" xmlns="http://www.w3.org/2000/svg"  width="22"  height="22"  viewBox="0 0 24 24"  fill="none"  stroke="currentColor"  stroke-width="1.5"  stroke-linecap="round"  stroke-linejoin="round"  class="icon icon-tabler icons-tabler-outline icon-tabler-sun-moon"><path stroke="none" d="M0 0h24v24H0z" fill="none"/><path d="M9.173 14.83a4 4 0 1 1 5.657 -5.657" /><path d="M11.294 12.707l.174 .247a7.5 7.5 0 0 0 8.845 2.492a9 9 0 0 1 -14.671 2.914" /><path d="M3 12h1" /><path d="M12 3v1" /><path d="M5.6 5.6l.7 .7" /><path d="M3 21l18 -18" /></svg>`,
-        section: "Acciones",
-        handler: () => {
-          enableScroll();
-          document.documentElement.classList.toggle("dark");
-          document.documentElement.classList.toggle("light");
-          document.documentElement.classList.contains("dark")
-            ? localStorage.setItem("theme", "dark")
-            : localStorage.setItem("theme", "light");
+        {
+          id: "theme",
+          title: t["kbd.changeTheme"],
+          hotkey: "Ctrl + Alt + T",
+          icon: ICONS.theme,
+          section: t["kbd.actions"],
+          handler: () => {
+            enableScroll();
+            document.documentElement.classList.toggle("dark");
+            document.documentElement.classList.toggle("light");
+            document.documentElement.classList.contains("dark")
+              ? localStorage.setItem("theme", "dark")
+              : localStorage.setItem("theme", "light");
+          },
         },
-      },
-      ...data,
-    ];
+        {
+          id: "lang",
+          title: t["kbd.changeLang"],
+          hotkey: "Ctrl + Alt + L",
+          icon: ICONS.lang,
+          section: t["kbd.actions"],
+          handler: () => {
+            enableScroll();
+            applyLang(getLang() === "es" ? "en" : "es");
+          },
+        },
+        ...social,
+      ];
+    };
+
+    const applyData = () => {
+      const lang = getLang();
+      ninja.data = buildData(lang);
+      ninja.setAttribute("placeholder", ui[lang]["kbd.placeholder"]);
+    };
+
+    applyData();
+    document.addEventListener("langchange", applyData);
   }
 </script>
 

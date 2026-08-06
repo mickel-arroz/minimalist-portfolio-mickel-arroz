@@ -9,7 +9,7 @@ import { validateHighlight } from "@/services/validateHighliht";
 
 {
   skills.length ? (
-    <Section title="Habilidades">
+    <Section title="Habilidades" titleKey="section.skills">
       <ul class="section__list">
         {skills.map((name) => {
           const iconName = validateHighlight(name);

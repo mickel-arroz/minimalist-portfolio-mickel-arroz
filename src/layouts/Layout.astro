@@ -7,9 +7,45 @@ import Analytics from '@vercel/analytics/astro';
 
 const { title } = Astro.props;
 
-import { basics, openGraph } from '@cv';
+import { basics, openGraph, work, skills, certificates, education } from '@cv';
 const { name } = basics;
 const { titleOG, description, url, previewImage } = openGraph;
+
+const personSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'Person',
+  name: basics.name,
+  jobTitle: basics.label,
+  email: `mailto:${basics.email}`,
+  telephone: `+${basics.phone}`,
+  description: basics.summary,
+  url,
+  image: new URL(basics.image, url).toString(),
+  address: {
+    '@type': 'PostalAddress',
+    addressLocality: basics.location.city,
+    addressCountry: basics.location.region,
+  },
+  sameAs: basics.profiles.map((p) => p.url),
+  knowsAbout: skills,
+  worksFor: work.map((w) => ({
+    '@type': 'Organization',
+    name: w.name,
+    url: w.url,
+  })),
+  alumniOf: education.map((e) => ({
+    '@type': 'EducationalOrganization',
+    name: e.institution,
+    url: e.url,
+  })),
+  hasCredential: certificates.map((c) => ({
+    '@type': 'EducationalOccupationalCredential',
+    credentialCategory: 'certificate',
+    name: c.name,
+    url: c.url,
+    recognizedBy: { '@type': 'Organization', name: c.issuer },
+  })),
+};
 
 import Header from '@/components/header/Header.astro';
 import DownloadButton from '@/components/DownloadButton.astro';
@@ -25,6 +61,8 @@ import DownloadButton from '@/components/DownloadButton.astro';
       content="portfolio, portafolio, porfolio, cv, curriculum vitae, portafolio minimalista, Mickel Arroz"
     />
     <meta name="description" content=`Portafolio Minimalista de ${name}` />
+    <meta name="robots" content="index, follow" />
+    <link rel="canonical" href={url} />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <link
       id="favicon"
@@ -49,6 +87,47 @@ import DownloadButton from '@/components/DownloadButton.astro';
     <meta property="twitter:image" content={previewImage} />
 
     <title>{title}</title>
+
+    <script
+      is:inline
+      type="application/ld+json"
+      set:html={JSON.stringify(personSchema)}
+    />
+
+    <script is:inline>
+      (function () {
+        try {
+          var stored = localStorage.getItem('lang');
+          var lang = stored === 'es' || stored === 'en' ? stored : null;
+          if (!lang) {
+            var prefs =
+              navigator.languages && navigator.languages.length
+                ? navigator.languages
+                : [navigator.language || ''];
+            lang = 'en';
+            for (var i = 0; i < prefs.length; i++) {
+              var p = (prefs[i] || '').toLowerCase();
+              if (p.indexOf('es') === 0) {
+                lang = 'es';
+                break;
+              }
+              if (p.indexOf('en') === 0) {
+                lang = 'en';
+                break;
+              }
+            }
+            localStorage.setItem('lang', lang);
+          }
+          document.documentElement.setAttribute('data-lang', lang);
+          document.documentElement.lang = lang;
+        } catch (e) {}
+      })();
+    </script>
+
+    <script>
+      import { initLang } from '@/i18n/client';
+      initLang();
+    </script>
 
     <script>
       if (!localStorage.getItem('theme'))
@@ -380,6 +459,22 @@ import DownloadButton from '@/components/DownloadButton.astro';
     }
     html.dark {
       scrollbar-color: #666 #2c2c2c;
+    }
+
+    html:not([data-lang='en']) [data-i18n='en'] {
+      display: none !important;
+    }
+    html[data-lang='en'] [data-i18n='es'] {
+      display: none !important;
+    }
+
+    span[data-i18n] {
+      display: contents;
+      color: inherit;
+      font-size: inherit;
+      font-weight: inherit;
+      line-height: inherit;
+      padding-inline: 0;
     }
 
     /* -------- ESTILOS SNIPET BACKGROUND ------- */

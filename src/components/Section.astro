@@ -1,10 +1,11 @@
 ---
 import { TITLES_ICONS } from "@/records.astro";
 import { validateTitle } from "@/services/validateTitles"; // Asegúrate de importar la función adecuada
+import T from "@/components/i18n/T.astro";
 
-const { title } = Astro.props;
+const { title, titleKey } = Astro.props;
 
-// Validamos el título antes de obtener el icono
+// Validamos el título (siempre en español) antes de obtener el icono
 const iconName = validateTitle(title);
 let IconFinal;
 const Icon =
@@ -18,7 +19,9 @@ const Icon =
     title && (
       <div id="container__title">
         {IconFinal && <Icon />}
-        <h2 class="section__title">{title}</h2>
+        <h2 class="section__title">
+          {titleKey ? <T k={titleKey} /> : title}
+        </h2>
       </div>
     )
   }

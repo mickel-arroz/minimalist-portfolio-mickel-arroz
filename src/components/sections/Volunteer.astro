@@ -1,96 +1,106 @@
 ---
 import Section from '@/components/Section.astro';
 import ExternalLink from '@/icons/general/external-link.astro';
+import T from '@/components/i18n/T.astro';
 import { SKILLS_ICONS } from '@/records.astro';
 import { validateHighlight } from '@/services/validateHighliht';
+import VolunteerModal from '@/components/modals/VolunteerModal.astro';
 
-import { volunteer } from '@cv';
+import { cvEs, cvEn } from '@cv';
+
+const volunteerEs = cvEs.volunteer;
+const volunteerEn = cvEn.volunteer;
 ---
 
 {
-  volunteer.length ? (
-    <Section title="Voluntariado">
+  volunteerEs.length ? (
+    <Section title="Voluntariado" titleKey="section.volunteer">
       <ul class="section__list">
-        {volunteer.map(
-          ({
-            organization,
-            position,
-            url,
-            startDate,
-            endDate,
-            summary,
-            highlights,
-          }: {
-            organization: string;
-            position: string;
-            url: string | null;
-            startDate: string;
-            endDate: string | null;
-            summary: string;
-            highlights: string[];
-          }) => {
-            const startMonth = new Date(startDate).getMonth() + 1 + '/';
-            const startYear = new Date(startDate).getFullYear();
-            const endYear =
-              endDate != null ? new Date(endDate).getFullYear() : 'Actualmente';
-            const endMonth =
-              endDate != null ? new Date(endDate).getMonth() + 1 + '/' : '';
-            return (
-              <li class="list__element">
-                <article class="element__card">
-                  <header class="element__card__header">
-                    <div class="header__flex-title">
-                      {url != null ? (
-                        <a
-                          class="card__link--title"
-                          href={url}
-                          title={`Ver la página de la organización ${organization}`}
-                          target="_blank"
-                          rel="noopener noreferrer"
-                        >
-                          <h3 class="card__title">
-                            {organization}
-                            <div class="title__externalLink">
-                              <ExternalLink />
-                            </div>
-                          </h3>
-                        </a>
-                      ) : (
-                        <h3 class="card__title">{organization}</h3>
-                      )}
-                      <h4 class="card__entity">{position}</h4>
-                    </div>
-                    <time class="card__date">
-                      {startMonth}
-                      {startYear} - {endMonth}
-                      {endYear}
-                    </time>
-                  </header>
-                  <footer class="card__footer">
-                    <p class="card__summary" set:html={summary} />
-                    <div class="footer__list">
-                      {highlights.map((highlight) => {
-                        const iconName = validateHighlight(highlight);
-
-                        let IconFinal;
-                        const Icon =
-                          SKILLS_ICONS[iconName] !== undefined
-                            ? (IconFinal = SKILLS_ICONS[iconName])
-                            : (IconFinal = SKILLS_ICONS['Generic']);
-                        return (
-                          <span class="footer__list__element">
-                            {IconFinal && <Icon />}
-                            {highlight}
-                          </span>
-                        );
-                      })}
-                    </div>
-                  </footer>
-                </article>
-              </li>
-            );
-          }
-        )}
+        {volunteerEs.map((es, index) => {
+          const en = volunteerEn[index];
+          const { url, startDate, endDate } = es;
+          const startMonth = new Date(startDate).getMonth() + 1 + '/';
+          const startYear = new Date(startDate).getFullYear();
+          const hasEnd = endDate != null;
+          const endYear = hasEnd ? new Date(endDate as string).getFullYear() : '';
+          const endMonth = hasEnd
+            ? new Date(endDate as string).getMonth() + 1 + '/'
+            : '';
+          return (
+            <li class="list__element">
+              <article class="element__card">
+                <header class="element__card__header">
+                  <div class="header__flex-title">
+                    {es.details ? (
+                      <span
+                        class="card__link--title"
+                        title="Ver detalles"
+                        data-i18n-title-key="modal.viewDetailsOf"
+                        data-modal-open={`modal-volunteer-${index}`}
+                      >
+                        <h3 class="card__title">
+                          <T es={es.organization} en={en.organization} />
+                          <div class="title__externalLink">
+                            <ExternalLink />
+                          </div>
+                        </h3>
+                      </span>
+                    ) : (
+                      <h3 class="card__title">
+                        <T es={es.organization} en={en.organization} />
+                      </h3>
+                    )}
+                    <h4 class="card__entity">
+                      <T es={es.position} en={en.position} />
+                    </h4>
+                  </div>
+                  <time class="card__date">
+                    {`${startMonth}${startYear} - `}
+                    {hasEnd ? `${endMonth}${endYear}` : <T k="common.current" />}
+                  </time>
+                </header>
+                <footer class="card__footer">
+                  <T
+                    tag="p"
+                    class="card__summary"
+                    es={es.summary}
+                    en={en.summary}
+                    html
+                  />
+                  <div class="footer__list">
+                    {es.highlights.map((highlight, i) => {
+                      const iconName = validateHighlight(highlight);
+                      let IconFinal;
+                      const Icon =
+                        SKILLS_ICONS[iconName] !== undefined
+                          ? (IconFinal = SKILLS_ICONS[iconName])
+                          : (IconFinal = SKILLS_ICONS['Generic']);
+                      return (
+                        <span class="footer__list__element">
+                          {IconFinal && <Icon />}
+                          <T
+                            es={highlight}
+                            en={en.highlights[i] ?? highlight}
+                          />
+                        </span>
+                      );
+                    })}
+                  </div>
+                </footer>
+              </article>
+              {es.details && (
+                <VolunteerModal
+                  id={`modal-volunteer-${index}`}
+                  es={es}
+                  en={en}
+                  url={url}
+                  startDate={startDate}
+                  endDate={endDate}
+                />
+              )}
+            </li>
+          );
+        })}
       </ul>
     </Section>
   ) : null

@@ -1,0 +1,118 @@
+---
+import Modal from '@/components/Modal.astro';
+import T from '@/components/i18n/T.astro';
+import { ui } from '@/i18n/ui';
+
+interface Course {
+  name: string;
+  url?: string | null;
+}
+
+interface Entry {
+  institution: string;
+  area: string;
+  studyType: string;
+  details?: string;
+  courses: Course[];
+}
+
+interface Props {
+  id: string;
+  es: Entry;
+  en: Entry;
+  url: string;
+  startDate: string | null;
+  endDate: string | null;
+}
+
+const { id, es, en, url, startDate, endDate } = Astro.props;
+
+const formatMonthYear = (value: string | null): string | null => {
+  if (!value) return null;
+  const parts = value.split('-');
+  if (parts.length !== 3) return value;
+  const [mm, , yyyy] = parts;
+  const monthNum = Number(mm);
+  if (isNaN(monthNum) || monthNum < 1 || monthNum > 12) return value;
+  return `${monthNum.toString().padStart(2, '0')}/${yyyy}`;
+};
+
+const startLabel = formatMonthYear(startDate);
+const endLabel = formatMonthYear(endDate);
+const courseLinks = es.courses.filter((c) => c.url);
+---
+
+<Modal id={id} label={`${ui.es['modal.detailsOf']} ${es.institution}`}>
+  <header slot="header" class="element__card__header">
+    {
+      (startLabel || endLabel) && (
+        <time class="card__date">
+          {startLabel ? `${startLabel} - ` : ''}
+          {endLabel ? endLabel : <T k="common.current" />}
+        </time>
+      )
+    }
+    <h3 class="card__title"><T es={es.institution} en={en.institution} /></h3>
+    <h4 class="card__entity"><T es={es.studyType} en={en.studyType} /></h4>
+    <p class="modal__resource">
+      <T k="modal.viewSite" />:{' '}
+      <a href={url} target="_blank" rel="noopener noreferrer">
+        <T es={es.institution} en={en.institution} />
+      </a>
+    </p>
+    {
+      courseLinks.map((course, i) => (
+        <p class="modal__resource">
+          <T k="modal.viewCert" />:{' '}
+          <a
+            href={course.url as string}
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            <T es={course.name} en={en.courses[i]?.name ?? course.name} />
+          </a>
+        </p>
+      ))
+    }
+  </header>
+
+  <T
+    tag="div"
+    class="modal__details"
+    es={es.details ?? ''}
+    en={en.details ?? ''}
+    html
+  />
+</Modal>
+
+<style>
+  .element__card__header {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+    align-items: flex-start;
+  }
+
+  .card__title:hover {
+    color: var(--colorTitleElement);
+    text-decoration: none;
+    cursor: default;
+  }
+
+  .modal__resource {
+    color: var(--colorSummary);
+    font-size: var(--sizeSummary);
+    padding-inline: 0;
+  }
+
+  .modal__resource a {
+    color: var(--colorSkill);
+    font-weight: var(--weightSkill);
+    text-decoration: underline;
+    text-underline-offset: 2px;
+  }
+
+  .modal__resource a:hover {
+    color: var(--colorLinkHover);
+  }
+</style>

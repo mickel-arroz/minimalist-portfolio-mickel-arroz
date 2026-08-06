@@ -1,13 +1,17 @@
 ---
 import Section from "@/components/Section.astro";
+import T from "@/components/i18n/T.astro";
 
-import { basics } from "@cv";
-
-const { summary } = basics;
+import { cvEs, cvEn } from "@cv";
 ---
 
-<Section title="Sobre mi">
-  <p class="section__summary">{summary}</p>
+<Section title="Sobre mi" titleKey="section.about">
+  <T
+    tag="p"
+    class="section__summary"
+    es={cvEs.basics.summary}
+    en={cvEn.basics.summary}
+  />
 </Section>
 
 <style>

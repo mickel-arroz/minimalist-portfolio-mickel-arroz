@@ -1,0 +1,36 @@
+---
+import { ui } from '@/i18n/ui';
+
+interface Props {
+  k?: string;
+  es?: string;
+  en?: string;
+  html?: boolean;
+  tag?: string;
+  class?: string;
+}
+
+const { k, es, en, html = false, tag = 'span', class: className } = Astro.props;
+
+const Tag = tag as any;
+const esVal = k ? (ui.es[k] ?? '') : (es ?? '');
+const enVal = k ? (ui.en[k] ?? '') : (en ?? '');
+---
+
+{
+  html ? (
+    <Fragment>
+      <Tag class={className} data-i18n="es" set:html={esVal} />
+      <Tag class={className} data-i18n="en" set:html={enVal} />
+    </Fragment>
+  ) : (
+    <Fragment>
+      <Tag class={className} data-i18n="es">
+        {esVal}
+      </Tag>
+      <Tag class={className} data-i18n="en">
+        {enVal}
+      </Tag>
+    </Fragment>
+  )
+}

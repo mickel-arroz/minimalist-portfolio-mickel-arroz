@@ -2,10 +2,13 @@
 import { basics } from "@cv";
 import DownloadButton from "@/components/DownloadButton.astro";
 import ThemeButton from "../ThemeButton.astro";
+import LanguageButton from "@/components/LanguageButton.astro";
+import T from "@/components/i18n/T.astro";
 import BurgerMenu from "@/icons/general/burger-menu.astro";
 import CloseIcon from "@/icons/general/close-icon.astro";
 import Cv from "@/icons/general/cv.astro";
 import ToggleTheme from "@/icons/general/toggle-theme.astro";
+import Language from "@/icons/general/language.astro";
 import Terminal from "@/icons/general/terminal.astro";
 
 const { name } = basics;
@@ -38,19 +41,25 @@ const shouldAnimate = pagesWithAnimation.includes(new URL(currentUrl).pathname);
           href="/allExperiences"
           id="link__experience"
         >
-          <h4 class="card__entity card__entity--header">Experiencia</h4>
+          <h4 class="card__entity card__entity--header">
+            <T k="nav.experience" />
+          </h4>
         </a>
         <a
           href="/allProjects"
           id="link__project"
         >
-          <h4 class="card__entity card__entity--header">Proyectos</h4>
+          <h4 class="card__entity card__entity--header">
+            <T k="nav.projects" />
+          </h4>
         </a>
         <a
           href="/allCertificates"
           id="link__certificate"
         >
-          <h4 class="card__entity card__entity--header">Certificados</h4>
+          <h4 class="card__entity card__entity--header">
+            <T k="nav.certificates" />
+          </h4>
         </a>
       </div>
     </nav>
@@ -85,50 +94,63 @@ const shouldAnimate = pagesWithAnimation.includes(new URL(currentUrl).pathname);
     <a
       href="/allExperiences"
       class="burger__item"
-      >Experiencia</a
+      ><T k="nav.experience" /></a
     >
     <a
       href="/allProjects"
       class="burger__item"
-      >Proyectos</a
+      ><T k="nav.projects" /></a
     >
     <a
       href="/allCertificates"
       class="burger__item"
-      >Certificados</a
+      ><T k="nav.certificates" /></a
     >
     <hr class="burger__divider" />
 
     <div>
       <a
-        href="/CV-Mickel_Arroz.pdf"
-        download="CV - Mickel Arroz.pdf"
+        href="/CV-Mickel_Arroz_es.pdf"
+        download="CV-Mickel_Arroz_es.pdf"
+        data-cv-download
         title="Descargar Curriculum Vitae"
         aria-label="Boton para Descargar Curriculum Vitae"
+        data-i18n-title-key="btn.downloadCV"
+        data-i18n-aria-key="btn.downloadCV"
         class="burger__item burger__extras"
       >
         <Cv />
-        Curriculum Vitae</a
+        <T k="btn.cv" /></a
       >
+    </div>
+    <div
+      class="burger__item burger__extras"
+      id="burger__lang-toggle"
+    >
+      <Language />
+      <T k="btn.changeLang" />
     </div>
     <div
       class="burger__item burger__extras"
       id="burger__theme-toggle"
     >
       <ToggleTheme />
-      Cambiar Tema
+      <T k="btn.changeTheme" />
     </div>
     <div
       class="burger__item burger__extras"
       id="burger__terminal"
     >
       <Terminal />
-      Terminal de Comandos
+      <T k="btn.terminal" />
     </div>
   </div>
 
   <!-- BOTONES DE NAV ESCRITORIO -->
   <div class="nav__buttons">
+    <div id="lang__button">
+      <LanguageButton />
+    </div>
     <div id="theme__button">
       <ThemeButton />
     </div>
@@ -392,6 +414,16 @@ const shouldAnimate = pagesWithAnimation.includes(new URL(currentUrl).pathname);
     if (burgerThemeToggle && realThemeButton instanceof HTMLElement) {
       burgerThemeToggle.addEventListener("click", () => {
         realThemeButton.click();
+        closeMenu();
+      });
+    }
+
+    const burgerLangToggle = document.getElementById("burger__lang-toggle");
+    const realLangButton = document.querySelector("#lang__button button");
+
+    if (burgerLangToggle && realLangButton instanceof HTMLElement) {
+      burgerLangToggle.addEventListener("click", () => {
+        realLangButton.click();
         closeMenu();
       });
     }

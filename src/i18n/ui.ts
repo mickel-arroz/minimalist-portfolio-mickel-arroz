@@ -1,0 +1,168 @@
+export type Lang = 'es' | 'en';
+
+export const defaultLang: Lang = 'es';
+
+export const languages: Record<Lang, string> = {
+  es: 'Español',
+  en: 'English',
+};
+
+const es = {
+  'nav.experience': 'Experiencia',
+  'nav.projects': 'Proyectos',
+  'nav.certificates': 'Certificados',
+
+  'section.about': 'Sobre mí',
+  'section.experience': 'Experiencia Laboral',
+  'section.projects': 'Proyectos',
+  'section.certificates': 'Certificados',
+  'section.education': 'Educación',
+  'section.awards': 'Reconocimientos',
+  'section.skills': 'Habilidades',
+  'section.languages': 'Idiomas',
+  'section.volunteer': 'Voluntariado',
+  'section.interests': 'Intereses',
+  'section.references': 'Referencias',
+  'section.publications': 'Publicaciones',
+  'section.contact': 'Contactos',
+
+  'common.current': 'Actualmente',
+
+  'btn.viewAll': 'Ver Todos',
+  'btn.changeTheme': 'Cambiar Tema',
+  'btn.changeThemeAria': 'Botón para Cambiar Tema de Visualización',
+  'btn.changeLang': 'Cambiar Idioma',
+  'btn.changeLangAria': 'Botón para Cambiar el Idioma de la Página',
+  'btn.cv': 'Curriculum Vitae',
+  'btn.downloadCV': 'Descargar Curriculum Vitae',
+  'btn.terminal': 'Terminal de Comandos',
+
+  'all.experience': 'Experiencia Laboral',
+  'all.projects.primary': 'Proyectos Principales',
+  'all.projects.practice': 'Proyectos Prácticos',
+  'all.certificates.primary': 'Certificados Principales',
+  'all.certificates.language': 'Certificados de Idiomas',
+  'all.certificates.secondary': 'Certificados Blandos',
+  'all.certificates.knowledge': 'Certificados de Conocimientos',
+
+  'contact.writeMe': 'Escríbeme',
+  'contact.email': 'Email',
+  'contact.title': 'Título',
+  'contact.message': 'Mensaje',
+  'contact.ph.email': 'Escribe tu email',
+  'contact.ph.title': 'Escribe el asunto',
+  'contact.ph.message': 'Escribe tu mensaje del correo aquí...',
+  'contact.send': 'Enviar',
+  'contact.status.success': '¡Correo enviado exitosamente!',
+  'contact.status.error': 'Error al enviar el correo',
+  'contact.status.errorForm': 'Ocurrió un error al enviar el formulario',
+
+  'kbd.placeholder': 'Buscar comando',
+  'kbd.downloadCV': 'Descargar CV',
+  'kbd.printPortfolio': 'Imprimir Portfolio',
+  'kbd.printCertificates': 'Imprimir Certificados',
+  'kbd.printExperience': 'Imprimir Experiencia',
+  'kbd.printProjects': 'Imprimir Proyectos',
+  'kbd.changeTheme': 'Cambiar Tema',
+  'kbd.changeLang': 'Cambiar Idioma',
+  'kbd.actions': 'Acciones',
+  'kbd.social': 'Social',
+  'kbd.visit': 'Visitar',
+
+  'modal.close': 'Cerrar',
+  'modal.viewDeploy': 'Ver despliegue',
+  'modal.viewCert': 'Ver Certificado',
+  'modal.viewRepo': 'Ver repositorio',
+  'modal.viewOrg': 'Ver la organización',
+  'modal.viewSite': 'Ver sitio',
+  'modal.links': 'Certificados',
+  'modal.detailsOf': 'Detalles de',
+  'modal.detailsProject': 'Detalles del proyecto',
+  'modal.detailsCert': 'Detalles del certificado',
+  'modal.viewDetailsOf': 'Ver detalles de',
+
+  'meta.title': 'Portfolio - Mickel Arroz',
+  'meta.description': 'Portafolio Minimalista de Mickel Arroz',
+} as const;
+
+const en = {
+  'nav.experience': 'Experience',
+  'nav.projects': 'Projects',
+  'nav.certificates': 'Certificates',
+
+  'section.about': 'About Me',
+  'section.experience': 'Work Experience',
+  'section.projects': 'Projects',
+  'section.certificates': 'Certificates',
+  'section.education': 'Education',
+  'section.awards': 'Awards',
+  'section.skills': 'Skills',
+  'section.languages': 'Languages',
+  'section.volunteer': 'Volunteering',
+  'section.interests': 'Interests',
+  'section.references': 'References',
+  'section.publications': 'Publications',
+  'section.contact': 'Contact',
+
+  'common.current': 'Present',
+
+  'btn.viewAll': 'View All',
+  'btn.changeTheme': 'Change Theme',
+  'btn.changeThemeAria': 'Button to Change the Display Theme',
+  'btn.changeLang': 'Change Language',
+  'btn.changeLangAria': 'Button to Change the Page Language',
+  'btn.cv': 'Resume',
+  'btn.downloadCV': 'Download Resume',
+  'btn.terminal': 'Command Terminal',
+
+  'all.experience': 'Work Experience',
+  'all.projects.primary': 'Main Projects',
+  'all.projects.practice': 'Practice Projects',
+  'all.certificates.primary': 'Main Certificates',
+  'all.certificates.language': 'Language Certificates',
+  'all.certificates.secondary': 'Soft-skill Certificates',
+  'all.certificates.knowledge': 'Knowledge Certificates',
+
+  'contact.writeMe': 'Write Me',
+  'contact.email': 'Email',
+  'contact.title': 'Subject',
+  'contact.message': 'Message',
+  'contact.ph.email': 'Enter your email',
+  'contact.ph.title': 'Enter the subject',
+  'contact.ph.message': 'Write your email message here...',
+  'contact.send': 'Send',
+  'contact.status.success': 'Email sent successfully!',
+  'contact.status.error': 'Error sending the email',
+  'contact.status.errorForm': 'An error occurred while submitting the form',
+
+  'kbd.placeholder': 'Search command',
+  'kbd.downloadCV': 'Download CV',
+  'kbd.printPortfolio': 'Print Portfolio',
+  'kbd.printCertificates': 'Print Certificates',
+  'kbd.printExperience': 'Print Experience',
+  'kbd.printProjects': 'Print Projects',
+  'kbd.changeTheme': 'Change Theme',
+  'kbd.changeLang': 'Change Language',
+  'kbd.actions': 'Actions',
+  'kbd.social': 'Social',
+  'kbd.visit': 'Visit',
+
+  'modal.close': 'Close',
+  'modal.viewDeploy': 'View deployment',
+  'modal.viewCert': 'View Certificate',
+  'modal.viewRepo': 'View repository',
+  'modal.viewOrg': 'View organization',
+  'modal.viewSite': 'View site',
+  'modal.links': 'Certificates',
+  'modal.detailsOf': 'Details of',
+  'modal.detailsProject': 'Project details',
+  'modal.detailsCert': 'Certificate details',
+  'modal.viewDetailsOf': 'View details of',
+
+  'meta.title': 'Portfolio - Mickel Arroz',
+  'meta.description': "Mickel Arroz's Minimalist Portfolio",
+} satisfies Record<keyof typeof es, string>;
+
+export const ui: Record<Lang, Record<string, string>> = { es, en };
+
+export type UIKey = keyof typeof es;

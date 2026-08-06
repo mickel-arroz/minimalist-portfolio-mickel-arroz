@@ -1,0 +1,77 @@
+---
+import Language from '@/icons/general/language.astro';
+---
+
+<button
+  id="toggle-lang"
+  class="theme-button lang-button"
+  title="Cambiar Idioma"
+  aria-label="Botón para Cambiar el Idioma de la Página"
+  data-i18n-title-key="btn.changeLang"
+  data-i18n-aria-key="btn.changeLangAria"
+>
+  <Language />
+  <span id="lang-code" class="lang-button__code"></span>
+</button>
+
+<style>
+  .lang-button {
+    position: relative;
+    padding: 0;
+    margin: 0;
+    width: 2.5rem;
+    height: 2.5rem;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    border: var(--borderButton);
+    border-radius: var(--borderRadius);
+    color: var(--colorButton);
+    background-color: var(--bg-keyboard);
+    transition: all 0.5s ease;
+    cursor: pointer;
+  }
+
+  .lang-button:hover {
+    background: var(--bgButtonHover);
+    border-color: var(--colorBorderButtonHover);
+    color: var(--colorButtonHover);
+  }
+
+  .lang-button__code {
+    position: absolute;
+    right: 3px;
+    bottom: 3px;
+    font-size: 0.55rem;
+    font-weight: 700;
+    line-height: 1;
+    color: inherit;
+    padding: 0 1px;
+    border-radius: 2px;
+    background-color: var(--bg-keyboard);
+  }
+
+  .lang-button:hover .lang-button__code {
+    background-color: var(--bgButtonHover);
+  }
+</style>
+
+<script>
+  import { getLang, applyLang } from '@/i18n/client';
+
+  const setLabel = () => {
+    const el = document.getElementById('lang-code');
+    if (el) el.textContent = getLang() === 'es' ? 'EN' : 'ES';
+  };
+
+  document.addEventListener('DOMContentLoaded', () => {
+    setLabel();
+    const btn = document.getElementById('toggle-lang');
+    btn?.addEventListener('click', () => {
+      applyLang(getLang() === 'es' ? 'en' : 'es');
+      setLabel();
+    });
+  });
+
+  document.addEventListener('langchange', setLabel);
+</script>

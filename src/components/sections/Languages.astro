@@ -1,18 +1,27 @@
 ---
 import Section from "@/components/Section.astro";
-import { languages } from "@cv";
+import T from "@/components/i18n/T.astro";
+import { cvEs, cvEn } from "@cv";
+
+const languagesEs = cvEs.languages;
+const languagesEn = cvEn.languages;
 ---
 
 {
-  languages.length ? (
-    <Section title="Idiomas">
+  languagesEs.length ? (
+    <Section title="Idiomas" titleKey="section.languages">
       <ul class="section__list">
-        {languages.map(({ language, fluency }) => {
+        {languagesEs.map(({ language, fluency }, index) => {
+          const en = languagesEn[index];
           return (
             <li class="list__element">
               <article class="element__card">
-                <h3 class="card__title">{language}</h3>
-                <h4 class="card__nivel">{fluency}</h4>
+                <h3 class="card__title">
+                  <T es={language} en={en?.language ?? language} />
+                </h3>
+                <h4 class="card__nivel">
+                  <T es={fluency} en={en?.fluency ?? fluency} />
+                </h4>
               </article>
             </li>
           );

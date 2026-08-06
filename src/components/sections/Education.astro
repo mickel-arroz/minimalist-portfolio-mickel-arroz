@@ -1,9 +1,14 @@
 ---
 import Section from '@/components/Section.astro';
+import T from '@/components/i18n/T.astro';
+import EducationModal from '@/components/modals/EducationModal.astro';
 
 import ExternalLink from '@/icons/general/external-link.astro';
 
-import { education } from '@cv';
+import { cvEs, cvEn } from '@cv';
+
+const educationEs = cvEs.education;
+const educationEn = cvEn.education;
 
 // Helper para formatear fechas con formato MM-DD-YYYY a 'MM/YYYY'.
 const formatMonthYear = (value: string | null): string | null => {
@@ -20,83 +25,106 @@ const formatMonthYear = (value: string | null): string | null => {
 ---
 
 {
-  education.length ? (
-    <Section title="Educación">
+  educationEs.length ? (
+    <Section title="Educación" titleKey="section.education">
       <ul class="section__list">
-        {education.map(
-          ({
-            institution,
-            url,
-            area,
-            studyType,
-            startDate,
-            endDate,
-            courses,
-          }: {
-            institution: string;
-            url: string;
-            area: string;
-            studyType: string;
-            startDate: string | null;
-            endDate: string | null;
-            courses: { name: string; url?: string | null }[];
-          }) => {
-            const startLabel = formatMonthYear(startDate);
-            const endLabel = endDate ? formatMonthYear(endDate) : 'Actualmente';
-            return (
-              <li class="list__element">
-                <article class="element__card">
-                  <header class="element__card__header">
-                    <div class="header__flex-title">
+        {educationEs.map((es, index) => {
+          const en = educationEn[index];
+          const { institution, url, area, studyType, startDate, endDate, courses } =
+            es;
+          const startLabel = formatMonthYear(startDate);
+          const endLabel = endDate ? formatMonthYear(endDate) : null;
+          return (
+            <li class="list__element">
+              <article class="element__card">
+                <header class="element__card__header">
+                  <div class="header__flex-title">
+                    {es.details ? (
+                      <span
+                        class="card__link--title"
+                        title="Ver detalles"
+                        data-i18n-title-key="modal.viewDetailsOf"
+                        data-modal-open={`modal-edu-${index}`}
+                      >
+                        <h3 class="card__title">
+                          <T es={institution} en={en.institution} />
+                          <div class="title__externalLink">
+                            <ExternalLink />
+                          </div>
+                        </h3>
+                      </span>
+                    ) : (
                       <a
                         class="card__link--title"
                         href={url}
                         target="_blank"
-                        title={`Ver la página de ${institution}`}
+                        title="Ver la página de la institución"
+                        data-i18n-title-key="modal.viewOrg"
                         rel="noopener noreferrer"
                       >
                         <h3 class="card__title">
-                          {institution}
+                          <T es={institution} en={en.institution} />
                           <div class="title__externalLink">
                             <ExternalLink />
                           </div>
                         </h3>
                       </a>
-                      <h4 class="card__entity">{studyType}</h4>
-                    </div>
-                    <time class="card__header__date">
-                      {startLabel ? startLabel + ' - ' : ''}
-                      {endLabel}
-                    </time>
-                  </header>
-                  <footer class="card__footer">
-                    <h5 class="footer__title">{area}</h5>
-                    <div class="footer__list">
-                      {courses.length
-                        ? courses.map((course) => {
-                            return course.url ? (
-                              <a
-                                class="card__footer__link"
-                                href={course.url}
-                                target="_blank"
-                                rel="noopener noreferrer"
-                              >
-                                {course.name}
-                              </a>
-                            ) : (
-                              <span class="footer__list__element">
-                                {course.name}
-                              </span>
-                            );
-                          })
-                        : ''}
-                    </div>
-                  </footer>
-                </article>
-              </li>
-            );
-          }
-        )}
+                    )}
+                    <h4 class="card__entity">
+                      <T es={studyType} en={en.studyType} />
+                    </h4>
+                  </div>
+                  <time class="card__header__date">
+                    {startLabel ? startLabel + ' - ' : ''}
+                    {endLabel ? endLabel : <T k="common.current" />}
+                  </time>
+                </header>
+                <footer class="card__footer">
+                  <h5 class="footer__title">
+                    <T es={area} en={en.area} />
+                  </h5>
+                  <div class="footer__list">
+                    {courses.length
+                      ? courses.map((course, ci) => {
+                          const courseEn = en.courses[ci];
+                          return course.url ? (
+                            <a
+                              class="card__footer__link"
+                              href={course.url}
+                              target="_blank"
+                              rel="noopener noreferrer"
+                            >
+                              <T
+                                es={course.name}
+                                en={courseEn?.name ?? course.name}
+                              />
+                            </a>
+                          ) : (
+                            <span class="footer__list__element">
+                              <T
+                                es={course.name}
+                                en={courseEn?.name ?? course.name}
+                              />
+                            </span>
+                          );
+                        })
+                      : ''}
+                  </div>
+                </footer>
+              </article>
+              {es.details && (
+                <EducationModal
+                  id={`modal-edu-${index}`}
+                  es={es}
+                  en={en}
+                  url={url}
+                  startDate={startDate}
+                  endDate={endDate}
+                />
+              )}
+            </li>
+          );
+        })}
       </ul>
     </Section>
   ) : null

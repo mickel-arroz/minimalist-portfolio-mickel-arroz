@@ -9,7 +9,7 @@ import { Image } from 'astro:assets';
 
 {
   references.length ? (
-    <Section title="Referencias">
+    <Section title="Referencias" titleKey="section.references">
       <ul class="section__list">
         {references.map(({ name, reference, url, image, relationship }) => {
           return (

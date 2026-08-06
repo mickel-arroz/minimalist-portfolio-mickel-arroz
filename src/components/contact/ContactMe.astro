@@ -1,5 +1,6 @@
 ---
 import Section from "../Section.astro";
+import T from "@/components/i18n/T.astro";
 import { TITLES_ICONS } from "@/records.astro";
 import { validateTitle } from "@/services/validateTitles";
 
@@ -16,7 +17,7 @@ import GitHub from "@/icons/hero/GitHub.astro";
 import RightArrow from "@/icons/general/arrow-down_right.astro";
 import LeftArrow from "@/icons/general/arrow-down_left.astro";
 
-const { name, email, phone, profiles } = basics;
+const { name, email, phone } = basics;
 ---
 
 <Section id="contactMe">
@@ -24,7 +25,7 @@ const { name, email, phone, profiles } = basics;
     <div class="left-side">
       <div id="container__title">
         <Icon />
-        <h2 class="section__title">Contactos</h2>
+        <h2 class="section__title"><T k="section.contact" /></h2>
       </div>
       <div class="contact-info">
         <a
@@ -68,7 +69,7 @@ const { name, email, phone, profiles } = basics;
     <div class="right-side">
       <h2 class="email__title">
         <LeftArrow />
-        Escríbeme
+        <T k="contact.writeMe" />
         <RightArrow />
       </h2>
       <form
@@ -77,32 +78,35 @@ const { name, email, phone, profiles } = basics;
       >
         <div class="form-group__inputs">
           <div>
-            <label for="email">Email</label>
+            <label for="email"><T k="contact.email" /></label>
             <input
               type="email"
               id="email"
               name="email"
               placeholder="Escribe tu email"
+              data-i18n-ph-key="contact.ph.email"
               required
             />
           </div>
           <div>
-            <label for="subject">Título</label>
+            <label for="subject"><T k="contact.title" /></label>
             <input
               type="text"
               id="subject"
               name="subject"
               placeholder="Escribe el asunto"
+              data-i18n-ph-key="contact.ph.title"
               required
             />
           </div>
         </div>
         <div>
-          <label for="message">Mensaje</label>
+          <label for="message"><T k="contact.message" /></label>
           <textarea
             id="message"
             name="message"
             placeholder="Escribe tu mensaje del correo aquí..."
+            data-i18n-ph-key="contact.ph.message"
             required
           ></textarea>
         </div>
@@ -110,7 +114,7 @@ const { name, email, phone, profiles } = basics;
           class="buttonEmail"
           type="submit"
         >
-          Enviar
+          <T k="contact.send" />
         </button>
         <p id="form-status"></p>
       </form>
@@ -119,6 +123,9 @@ const { name, email, phone, profiles } = basics;
 </Section>
 
 <script>
+  import { ui } from "@/i18n/ui";
+  import { getLang } from "@/i18n/client";
+
   document.addEventListener("DOMContentLoaded", () => {
     const form = document.getElementById(
       "contact-form"
@@ -128,6 +135,8 @@ const { name, email, phone, profiles } = basics;
     ) as HTMLDivElement | null;
 
     if (!form || !statusDiv) return;
+
+    const t = (key: string) => ui[getLang()][key];
 
     form.addEventListener("submit", async (event: SubmitEvent) => {
       event.preventDefault();
@@ -146,7 +155,7 @@ const { name, email, phone, profiles } = basics;
 
         if (response.ok) {
           statusDiv.textContent =
-            result.message ?? "¡Correo enviado exitosamente!";
+            result.message ?? t("contact.status.success");
           statusDiv.style.color = "green";
           form.reset();
           if (errorInput) {
@@ -154,7 +163,7 @@ const { name, email, phone, profiles } = basics;
             errorInput.style.boxShadow = "none";
           }
         } else {
-          statusDiv.textContent = result.message ?? "Error al enviar el correo";
+          statusDiv.textContent = result.message ?? t("contact.status.error");
           if (result.field) {
             if (errorInput) {
               errorInput.focus();
@@ -166,7 +175,7 @@ const { name, email, phone, profiles } = basics;
           statusDiv.style.color = "red";
         }
       } catch (error) {
-        statusDiv.textContent = "Ocurrió un error al enviar el formulario";
+        statusDiv.textContent = t("contact.status.errorForm");
         statusDiv.style.color = "red";
       }
     });

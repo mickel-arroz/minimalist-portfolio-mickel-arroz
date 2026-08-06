@@ -2,105 +2,118 @@
 import Section from '@/components/Section.astro';
 import GitHub from '@/icons/hero/GitHub.astro';
 import ExternalLink from '@/icons/general/external-link.astro';
+import T from '@/components/i18n/T.astro';
 import { SKILLS_ICONS } from '@/records.astro';
 import { validateHighlight } from '@/services/validateHighliht';
 import ViewMoreButton from '@/components/ViewMoreButton.astro';
 import ProjectModal from '@/components/modals/ProjectModal.astro';
 
-import { projects } from '@cv';
+import { cvEs, cvEn } from '@cv';
 
-const primaryLength = projects.filter(
-  (projects) => projects.type == 'primary'
+const projectsEs = cvEs.projects;
+const projectsEn = cvEn.projects;
+
+const primaryLength = projectsEs.filter(
+  (project) => project.type == 'primary'
 ).length;
 
 let countProjects = 0;
 ---
 
 {
-  projects.length ? (
-    <Section title="Proyectos">
+  projectsEs.length ? (
+    <Section title="Proyectos" titleKey="section.projects">
       <ul class="section__list">
-        {projects.map(
-          (
-            { name, type, description, details, url, highlights, github },
-            index
-          ) => {
-            if (primaryLength >= 4) {
-              if (type == 'primary') countProjects++;
-            } else {
-              countProjects++;
-            }
-
-            if (4 >= countProjects) {
-              return (primaryLength >= 4 && type == 'primary') ||
-                primaryLength < 4 ? (
-                <li class="list__element">
-                  <article class="element__card">
-                    <header class="element__card__header">
-                      <div class="header__flex-title">
-                        <span
-                          class="card__link--title"
-                          title={`Ver detalles de ${name}`}
-                          data-modal-open={
-                            details ? `modal-project-${index}` : undefined
-                          }
-                        >
-                          <h3 class="card__title">
-                            {name}
-                            <div class="title__externalLink">
-                              <ExternalLink />
-                            </div>
-                          </h3>
-                        </span>
-                        {github && (
-                          <a
-                            class="card__link--github"
-                            href={github}
-                            target="_blank"
-                            title={`Ver código fuente del proyecto ${name}`}
-                          >
-                            <GitHub />
-                          </a>
-                        )}
-                      </div>
-                      <p class="card__summary" set:html={description} />
-                    </header>
-                    <footer class="card__footer">
-                      <div class="footer__list">
-                        {highlights.map((highlight) => {
-                          const iconName = validateHighlight(highlight);
-                          let IconFinal;
-                          const Icon =
-                            SKILLS_ICONS[iconName] !== undefined
-                              ? (IconFinal = SKILLS_ICONS[iconName])
-                              : (IconFinal = SKILLS_ICONS['Generic']);
-                          return (
-                            <span class="footer__list__element">
-                              {IconFinal && <Icon />}
-                              {highlight}
-                            </span>
-                          );
-                        })}
-                      </div>
-                    </footer>
-                  </article>
-                  {details && (
-                    <ProjectModal
-                      id={`modal-project-${index}`}
-                      name={name}
-                      url={url}
-                      github={github}
-                      details={details}
-                      highlights={highlights}
-                    />
-                  )}
-                </li>
-              ) : null;
-            }
+        {projectsEs.map((es, index) => {
+          const en = projectsEn[index];
+          const { name, type, url, github } = es;
+          if (primaryLength >= 4) {
+            if (type == 'primary') countProjects++;
+          } else {
+            countProjects++;
           }
-        )}
+
+          if (4 >= countProjects) {
+            return (primaryLength >= 4 && type == 'primary') ||
+              primaryLength < 4 ? (
+              <li class="list__element">
+                <article class="element__card">
+                  <header class="element__card__header">
+                    <div class="header__flex-title">
+                      <span
+                        class="card__link--title"
+                        title="Ver detalles"
+                        data-i18n-title-key="modal.viewDetailsOf"
+                        data-modal-open={
+                          es.details ? `modal-project-${index}` : undefined
+                        }
+                      >
+                        <h3 class="card__title">
+                          <T es={name} en={en.name} />
+                          <div class="title__externalLink">
+                            <ExternalLink />
+                          </div>
+                        </h3>
+                      </span>
+                      {github && (
+                        <a
+                          class="card__link--github"
+                          href={github}
+                          target="_blank"
+                          title="Ver código fuente"
+                          aria-label="Ver código fuente"
+                          data-i18n-title-key="modal.viewRepo"
+                          data-i18n-aria-key="modal.viewRepo"
+                        >
+                          <GitHub />
+                        </a>
+                      )}
+                    </div>
+                    <T
+                      tag="p"
+                      class="card__summary"
+                      es={es.description}
+                      en={en.description}
+                      html
+                    />
+                  </header>
+                  <footer class="card__footer">
+                    <div class="footer__list">
+                      {es.highlights.map((highlight, i) => {
+                        const iconName = validateHighlight(highlight);
+                        let IconFinal;
+                        const Icon =
+                          SKILLS_ICONS[iconName] !== undefined
+                            ? (IconFinal = SKILLS_ICONS[iconName])
+                            : (IconFinal = SKILLS_ICONS['Generic']);
+                        return (
+                          <span class="footer__list__element">
+                            {IconFinal && <Icon />}
+                            <T
+                              es={highlight}
+                              en={en.highlights[i] ?? highlight}
+                            />
+                          </span>
+                        );
+                      })}
+                    </div>
+                  </footer>
+                </article>
+                {es.details && (
+                  <ProjectModal
+                    id={`modal-project-${index}`}
+                    es={es}
+                    en={en}
+                    url={url}
+                    github={github}
+                  />
+                )}
+              </li>
+            ) : null;
+          }
+        })}
       </ul>
-      {projects.length > 4 && (
+      {projectsEs.length > 4 && (
         <ViewMoreButton text="Proyectos" url="allProjects" />
       )}
     </Section>

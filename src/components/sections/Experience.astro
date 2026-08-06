@@ -1,116 +1,103 @@
 ---
 import Section from '@/components/Section.astro';
 import ExternalLink from '@/icons/general/external-link.astro';
+import T from '@/components/i18n/T.astro';
 import { SKILLS_ICONS } from '@/records.astro';
 import { validateHighlight } from '@/services/validateHighliht';
 import ViewMoreButton from '@/components/ViewMoreButton.astro';
 import ExperienceModal from '@/components/modals/ExperienceModal.astro';
 
-import { work } from '@cv';
+import { cvEs, cvEn } from '@cv';
 
-let countWorks = 0;
+const workEs = cvEs.work;
+const workEn = cvEn.work;
 ---
 
 {
-  work.length ? (
-    <Section title="Experiencia Laboral">
+  workEs.length ? (
+    <Section title="Experiencia Laboral" titleKey="section.experience">
       <ul class="section__list">
-        {work.map(
-          (
-            {
-              name,
-              position,
-              url,
-              startDate,
-              endDate,
-              summary,
-              details,
-              highlights,
-            }: {
-              name: string;
-              position: string;
-              url: string | null;
-              startDate: string;
-              endDate: string | null;
-              summary: string;
-              details?: string;
-              highlights: string[];
-            },
-            index: number
-          ) => {
-            const startMonth = new Date(startDate).getMonth() + 1 + '/';
-            const startYear = new Date(startDate).getFullYear();
-            const endYear =
-              endDate != null ? new Date(endDate).getFullYear() : 'Actualmente';
-            const endMonth =
-              endDate != null ? new Date(endDate).getMonth() + 1 + '/' : '';
-            countWorks++;
-            if (countWorks < 4)
-              return (
-                <li class="list__element">
-                  <article class="element__card">
-                    <header class="element__card__header">
-                      <div class="header__flex-title">
-                        <span
-                          class="card__link--title"
-                          title={`Ver detalles de ${name}`}
-                          data-modal-open={
-                            details ? `modal-work-${index}` : undefined
-                          }
-                        >
-                          <h3 class="card__title">
-                            {name}
-                            <div class="title__externalLink">
-                              <ExternalLink />
-                            </div>
-                          </h3>
+        {workEs.slice(0, 3).map((es, index) => {
+          const en = workEn[index];
+          const { startDate, endDate } = es;
+          const startMonth = new Date(startDate).getMonth() + 1 + '/';
+          const startYear = new Date(startDate).getFullYear();
+          const hasEnd = endDate != null;
+          const endYear = hasEnd ? new Date(endDate as string).getFullYear() : '';
+          const endMonth = hasEnd
+            ? new Date(endDate as string).getMonth() + 1 + '/'
+            : '';
+          return (
+            <li class="list__element">
+              <article class="element__card">
+                <header class="element__card__header">
+                  <div class="header__flex-title">
+                    <span
+                      class="card__link--title"
+                      title="Ver detalles"
+                      data-i18n-title-key="modal.viewDetailsOf"
+                      data-modal-open={
+                        es.details ? `modal-work-${index}` : undefined
+                      }
+                    >
+                      <h3 class="card__title">
+                        <T es={es.name} en={en.name} />
+                        <div class="title__externalLink">
+                          <ExternalLink />
+                        </div>
+                      </h3>
+                    </span>
+                    <h4 class="card__entity">
+                      <T es={es.position} en={en.position} />
+                    </h4>
+                  </div>
+                  <time class="card__date">
+                    {`${startMonth}${startYear} - `}
+                    {hasEnd ? `${endMonth}${endYear}` : <T k="common.current" />}
+                  </time>
+                </header>
+                <footer class="card__footer">
+                  <T
+                    tag="p"
+                    class="card__summary"
+                    es={es.summary}
+                    en={en.summary}
+                    html
+                  />
+                  <div class="footer__list">
+                    {es.highlights.map((highlight, i) => {
+                      const iconName = validateHighlight(highlight);
+                      let IconFinal;
+                      const Icon =
+                        SKILLS_ICONS[iconName] !== undefined
+                          ? (IconFinal = SKILLS_ICONS[iconName])
+                          : (IconFinal = SKILLS_ICONS['Generic']);
+                      return (
+                        <span class="footer__list__element">
+                          {IconFinal && <Icon />}
+                          <T
+                            es={highlight}
+                            en={en.highlights[i] ?? highlight}
+                          />
                         </span>
-                        <h4 class="card__entity">{position}</h4>
-                      </div>
-                      <time class="card__date">
-                        {startMonth}
-                        {startYear} - {endMonth}
-                        {endYear}
-                      </time>
-                    </header>
-                    <footer class="card__footer">
-                      <p class="card__summary" set:html={summary} />
-                      <div class="footer__list">
-                        {highlights.map((highlight) => {
-                          const iconName = validateHighlight(highlight);
-
-                          let IconFinal;
-                          const Icon =
-                            SKILLS_ICONS[iconName] !== undefined
-                              ? (IconFinal = SKILLS_ICONS[iconName])
-                              : (IconFinal = SKILLS_ICONS['Generic']);
-                          return (
-                            <span class="footer__list__element">
-                              {IconFinal && <Icon />}
-                              {highlight}
-                            </span>
-                          );
-                        })}
-                      </div>
-                    </footer>
-                  </article>
-                  {details && (
-                    <ExperienceModal
-                      id={`modal-work-${index}`}
-                      name={name}
-                      position={position}
-                      url={url}
-                      startDate={startDate}
-                      endDate={endDate}
-                      details={details}
-                      highlights={highlights}
-                    />
-                  )}
-                </li>
-              );
-          }
-        )}
-        {work.length > 3 && (
+                      );
+                    })}
+                  </div>
+                </footer>
+              </article>
+              {es.details && (
+                <ExperienceModal
+                  id={`modal-work-${index}`}
+                  es={es}
+                  en={en}
+                  startDate={startDate}
+                  endDate={endDate}
+                />
+              )}
+            </li>
+          );
+        })}
+        {workEs.length > 3 && (
           <ViewMoreButton text="Trabajos" url="allExperiences" />
         )}
       </ul>

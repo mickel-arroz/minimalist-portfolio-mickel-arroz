@@ -1,44 +1,58 @@
 ---
 import Modal from '@/components/Modal.astro';
+import T from '@/components/i18n/T.astro';
 import { SKILLS_ICONS } from '@/records.astro';
 import { validateHighlight } from '@/services/validateHighliht';
+import { ui } from '@/i18n/ui';
 
-interface Props {
-  id: string;
+interface Entry {
   name: string;
   position: string;
-  url: string | null;
-  startDate: string;
-  endDate: string | null;
-  details: string;
+  details?: string;
   highlights: string[];
 }
 
-const { id, name, position, startDate, endDate, details, highlights } =
-  Astro.props;
+interface Props {
+  id: string;
+  es: Entry;
+  en: Entry;
+  startDate: string;
+  endDate: string | null;
+}
+
+const { id, es, en, startDate, endDate } = Astro.props;
 
 const startMonth = new Date(startDate).getMonth() + 1 + '/';
 const startYear = new Date(startDate).getFullYear();
-const endYear =
-  endDate != null ? new Date(endDate).getFullYear() : 'Actualmente';
-const endMonth = endDate != null ? new Date(endDate).getMonth() + 1 + '/' : '';
+const hasEnd = endDate != null;
+const endYear = hasEnd ? new Date(endDate as string).getFullYear() : '';
+const endMonth = hasEnd
+  ? new Date(endDate as string).getMonth() + 1 + '/'
+  : '';
 ---
 
-<Modal id={id} label={`Detalles de ${name}`}>
-  <header class="element__card__header">
+<Modal id={id} label={`${ui.es['modal.detailsOf']} ${es.name}`}>
+  <header slot="header" class="element__card__header">
     <time class="card__date">
-      {`${startMonth}${startYear} - ${endMonth}${endYear}`}
+      {`${startMonth}${startYear} - `}
+      {hasEnd ? `${endMonth}${endYear}` : <T k="common.current" />}
     </time>
-    <h3 class="card__title">{name}</h3>
-    <h4 class="card__entity">{position}</h4>
+    <h3 class="card__title"><T es={es.name} en={en.name} /></h3>
+    <h4 class="card__entity"><T es={es.position} en={en.position} /></h4>
   </header>
 
-  <div class="modal__details" set:html={details} />
+  <T
+    tag="div"
+    class="modal__details"
+    es={es.details ?? ''}
+    en={en.details ?? ''}
+    html
+  />
 
   <footer class="card__footer">
     <div class="footer__list">
       {
-        highlights.map((highlight) => {
+        es.highlights.map((highlight, i) => {
           const iconName = validateHighlight(highlight);
           let IconFinal;
           const Icon =
@@ -48,7 +62,7 @@ const endMonth = endDate != null ? new Date(endDate).getMonth() + 1 + '/' : '';
           return (
             <span class="footer__list__element">
               {IconFinal && <Icon />}
-              {highlight}
+              <T es={highlight} en={en.highlights[i] ?? highlight} />
             </span>
           );
         })

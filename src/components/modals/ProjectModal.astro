@@ -1,22 +1,29 @@
 ---
 import Modal from '@/components/Modal.astro';
+import T from '@/components/i18n/T.astro';
 import GitHub from '@/icons/hero/GitHub.astro';
 import { SKILLS_ICONS } from '@/records.astro';
 import { validateHighlight } from '@/services/validateHighliht';
+import { ui } from '@/i18n/ui';
 
-interface Props {
-  id: string;
+interface Entry {
   name: string;
-  url: string | null;
-  github?: string;
-  details: string;
+  details?: string;
   highlights: string[];
 }
 
-const { id, name, url, github, details, highlights } = Astro.props;
+interface Props {
+  id: string;
+  es: Entry;
+  en: Entry;
+  url: string | null;
+  github?: string;
+}
+
+const { id, es, en, url, github } = Astro.props;
 ---
 
-<Modal id={id} label={`Detalles del proyecto ${name}`}>
+<Modal id={id} label={`${ui.es['modal.detailsProject']} ${es.name}`}>
   {
     github && (
       <a
@@ -24,7 +31,10 @@ const { id, name, url, github, details, highlights } = Astro.props;
         class="card__link--github"
         href={github}
         target="_blank"
-        title={`Ver código fuente del proyecto ${name}`}
+        title="Ver código fuente"
+        aria-label="Ver código fuente"
+        data-i18n-title-key="modal.viewRepo"
+        data-i18n-aria-key="modal.viewRepo"
         rel="noopener noreferrer"
       >
         <GitHub />
@@ -32,27 +42,32 @@ const { id, name, url, github, details, highlights } = Astro.props;
     )
   }
 
-  <header class="element__card__header">
-    <h3 class="card__title">{name}</h3>
+  <header slot="header" class="element__card__header">
+    <h3 class="card__title"><T es={es.name} en={en.name} /></h3>
+    {
+      url && (
+        <p class="modal__resource">
+          <T k="modal.viewDeploy" />:{' '}
+          <a href={url} target="_blank" rel="noopener noreferrer">
+            <T es={es.name} en={en.name} />
+          </a>
+        </p>
+      )
+    }
   </header>
 
-  {
-    url && (
-      <p class="modal__resource">
-        Ver despliegue en Producción:{' '}
-        <a href={url} target="_blank" rel="noopener noreferrer">
-          {name}
-        </a>
-      </p>
-    )
-  }
-
-  <div class="modal__details" set:html={details} />
+  <T
+    tag="div"
+    class="modal__details"
+    es={es.details ?? ''}
+    en={en.details ?? ''}
+    html
+  />
 
   <footer class="card__footer">
     <div class="footer__list">
       {
-        highlights.map((highlight) => {
+        es.highlights.map((highlight, i) => {
           const iconName = validateHighlight(highlight);
           let IconFinal;
           const Icon =
@@ -62,7 +77,7 @@ const { id, name, url, github, details, highlights } = Astro.props;
           return (
             <span class="footer__list__element">
               {IconFinal && <Icon />}
-              {highlight}
+              <T es={highlight} en={en.highlights[i] ?? highlight} />
             </span>
           );
         })
@@ -72,6 +87,13 @@ const { id, name, url, github, details, highlights } = Astro.props;
 </Modal>
 
 <style>
+  .element__card__header {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+    align-items: flex-start;
+  }
+
   .card__title:hover {
     color: var(--colorTitleElement);
     text-decoration: none;

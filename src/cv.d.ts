@@ -61,6 +61,7 @@ interface Volunteer {
   startDate: DateStr;
   endDate: DateStr;
   summary: string;
+  details?: string;
   highlights: Highlight;
 }
 
@@ -101,6 +102,7 @@ interface Education {
   studyType: string;
   startDate: DateStr | null;
   endDate: DateStr | null;
+  details?: string;
   courses: Array<Url>;
 }
 

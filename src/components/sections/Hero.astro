@@ -1,7 +1,8 @@
 ---
-import { basics } from "@cv";
+import { cvEs, cvEn } from "@cv";
 
 import Section from "@/components/Section.astro";
+import T from "@/components/i18n/T.astro";
 import Home from "@/icons/hero/Home.astro";
 import World from "@/icons/hero/World.astro";
 import Email from "@/icons/hero/Email.astro";
@@ -10,6 +11,8 @@ import Phone from "@/icons/hero/Phone.astro";
 import {SOCIAL_ICONS} from '@/records.astro'
 import { Image } from "astro:assets";
 
+const basics = cvEs.basics;
+const basicsEn = cvEn.basics;
 const { name, label, subLabel, subLabelAuthor, image, url, email, phone, location, profiles } = basics;
 const { region, city } = location;
 
@@ -26,10 +29,14 @@ const linkedUrl = linkedInfo?.url
     <header class="hero__header">
       <div class="header__information">
         <h1 class="hero__name">{`< ` + `${name}` + ` />`}</h1>
-        <h2 class="hero__label">{label}</h2>
+        <h2 class="hero__label"><T es={label} en={basicsEn.label} /></h2>
         <blockquote class="hero__sublabel">
-          <p class="sublabel__text">"{subLabel}".</p>
-          <footer class="sublabel__author">- {subLabelAuthor}</footer>
+          <p class="sublabel__text">
+            "<T es={subLabel} en={basicsEn.subLabel} />".
+          </p>
+          <footer class="sublabel__author">
+            - <T es={subLabelAuthor} en={basicsEn.subLabelAuthor} />
+          </footer>
         </blockquote>
        <!-- Apartado de la Ubicacion -->
        <span class="hero__location">

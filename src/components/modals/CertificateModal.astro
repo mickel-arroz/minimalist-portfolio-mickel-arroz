@@ -1,52 +1,68 @@
 ---
 import Modal from '@/components/Modal.astro';
+import T from '@/components/i18n/T.astro';
 import { SKILLS_ICONS } from '@/records.astro';
 import { validateHighlight } from '@/services/validateHighliht';
+import { ui } from '@/i18n/ui';
 
-interface Props {
-  id: string;
+interface Entry {
   name: string;
-  url: string;
-  date: string;
   issuer: string;
-  issuerUrl: string | null;
-  details: string;
+  details?: string;
   highlights: string[];
 }
 
-const { id, name, url, date, issuer, issuerUrl, details, highlights } =
-  Astro.props;
+interface Props {
+  id: string;
+  es: Entry;
+  en: Entry;
+  url: string;
+  date: string;
+  issuerUrl: string | null;
+}
+
+const { id, es, en, url, date, issuerUrl } = Astro.props;
 
 const startYear = new Date(date).getFullYear();
 const startMonth = new Date(date).getMonth() + 1;
 ---
 
-<Modal id={id} label={`Detalles del certificado ${name}`}>
-  <header class="element__card__header">
+<Modal id={id} label={`${ui.es['modal.detailsCert']} ${es.name}`}>
+  <header slot="header" class="element__card__header">
     <time class="card__date">{startMonth}/{startYear}</time>
-    <h3 class="card__title">{name}</h3>
+    <h3 class="card__title"><T es={es.name} en={en.name} /></h3>
     <a
       class="card__link--entity"
       href={issuerUrl}
       target="_blank"
-      title={`Ir a la pagina de ${issuer}`}
+      title="Ir a la página del emisor"
+      aria-label="Ir a la página del emisor"
+      data-i18n-title-key="modal.viewOrg"
+      data-i18n-aria-key="modal.viewOrg"
       rel="noopener noreferrer"
     >
-      <h4 class="card__entity">{issuer}</h4>
+      <h4 class="card__entity"><T es={es.issuer} en={en.issuer} /></h4>
     </a>
+    <p class="modal__resource">
+      <T k="modal.viewCert" />:{' '}
+      <a href={url} target="_blank" rel="noopener noreferrer">
+        <T es={es.name} en={en.name} />
+      </a>
+    </p>
   </header>
 
-  <p class="modal__resource">
-    Ver Certificado:{' '}
-    <a href={url} target="_blank" rel="noopener noreferrer">{name}</a>
-  </p>
-
-  <div class="modal__details" set:html={details} />
+  <T
+    tag="div"
+    class="modal__details"
+    es={es.details ?? ''}
+    en={en.details ?? ''}
+    html
+  />
 
   <footer class="card__footer">
     <div class="footer__list">
       {
-        highlights.map((highlight) => {
+        es.highlights.map((highlight, i) => {
           const iconName = validateHighlight(highlight);
           let IconFinal;
           const Icon =
@@ -56,7 +72,7 @@ const startMonth = new Date(date).getMonth() + 1;
           return (
             <span class="footer__list__element">
               {IconFinal && <Icon />}
-              {highlight}
+              <T es={highlight} en={en.highlights[i] ?? highlight} />
             </span>
           );
         })

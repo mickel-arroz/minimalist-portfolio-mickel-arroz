@@ -1,0 +1,132 @@
+---
+import Modal from '@/components/Modal.astro';
+import T from '@/components/i18n/T.astro';
+import { SKILLS_ICONS } from '@/records.astro';
+import { validateHighlight } from '@/services/validateHighliht';
+import { ui } from '@/i18n/ui';
+
+interface Entry {
+  organization: string;
+  position: string;
+  details?: string;
+  highlights: string[];
+}
+
+interface Props {
+  id: string;
+  es: Entry;
+  en: Entry;
+  url: string;
+  startDate: string;
+  endDate: string | null;
+}
+
+const { id, es, en, url, startDate, endDate } = Astro.props;
+
+const startMonth = new Date(startDate).getMonth() + 1 + '/';
+const startYear = new Date(startDate).getFullYear();
+const hasEnd = endDate != null;
+const endYear = hasEnd ? new Date(endDate as string).getFullYear() : '';
+const endMonth = hasEnd
+  ? new Date(endDate as string).getMonth() + 1 + '/'
+  : '';
+---
+
+<Modal id={id} label={`${ui.es['modal.detailsOf']} ${es.organization}`}>
+  <header slot="header" class="element__card__header">
+    <time class="card__date">
+      {`${startMonth}${startYear} - `}
+      {hasEnd ? `${endMonth}${endYear}` : <T k="common.current" />}
+    </time>
+    <h3 class="card__title"><T es={es.organization} en={en.organization} /></h3>
+    <h4 class="card__entity"><T es={es.position} en={en.position} /></h4>
+    {
+      url && (
+        <p class="modal__resource">
+          <T es={ui.es['modal.viewOrg']} en={ui.en['modal.viewOrg']} />:{' '}
+          <a href={url} target="_blank" rel="noopener noreferrer">
+            <T es={es.organization} en={en.organization} />
+          </a>
+        </p>
+      )
+    }
+  </header>
+
+  <T
+    tag="div"
+    class="modal__details"
+    es={es.details ?? ''}
+    en={en.details ?? ''}
+    html
+  />
+
+  <footer class="card__footer">
+    <div class="footer__list">
+      {
+        es.highlights.map((highlight, i) => {
+          const iconName = validateHighlight(highlight);
+          let IconFinal;
+          const Icon =
+            SKILLS_ICONS[iconName] !== undefined
+              ? (IconFinal = SKILLS_ICONS[iconName])
+              : (IconFinal = SKILLS_ICONS['Generic']);
+          return (
+            <span class="footer__list__element">
+              {IconFinal && <Icon />}
+              <T es={highlight} en={en.highlights[i] ?? highlight} />
+            </span>
+          );
+        })
+      }
+    </div>
+  </footer>
+</Modal>
+
+<style>
+  .element__card__header {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+    align-items: flex-start;
+  }
+
+  .card__title:hover {
+    color: var(--colorTitleElement);
+    text-decoration: none;
+    cursor: default;
+  }
+
+  .modal__resource {
+    color: var(--colorSummary);
+    font-size: var(--sizeSummary);
+    padding-inline: 0;
+  }
+
+  .modal__resource a {
+    color: var(--colorSkill);
+    font-weight: var(--weightSkill);
+    text-decoration: underline;
+    text-underline-offset: 2px;
+  }
+
+  .modal__resource a:hover {
+    color: var(--colorLinkHover);
+  }
+
+  .footer__list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem 1rem;
+    padding-inline: 0;
+  }
+
+  .footer__list__element {
+    color: var(--colorSkill);
+    font-weight: var(--weightSkill);
+    display: flex;
+    gap: 0.5rem;
+    align-items: center;
+    line-height: normal;
+    padding-inline: 0.5rem;
+  }
+</style>
