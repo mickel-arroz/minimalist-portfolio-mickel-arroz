@@ -39,7 +39,13 @@ const formatMonthYear = (value: string | null): string | null => {
 
 const startLabel = formatMonthYear(startDate);
 const endLabel = formatMonthYear(endDate);
-const courseLinks = es.courses.filter((c) => c.url);
+const courseLinks = es.courses
+  .map((c, i) => ({
+    url: c.url,
+    esName: c.name,
+    enName: en.courses[i]?.name ?? c.name,
+  }))
+  .filter((c) => c.url);
 ---
 
 <Modal id={id} label={`${ui.es['modal.detailsOf']} ${es.institution}`}>
@@ -61,18 +67,23 @@ const courseLinks = es.courses.filter((c) => c.url);
       </a>
     </p>
     {
-      courseLinks.map((course, i) => (
+      courseLinks.length > 0 && (
         <p class="modal__resource">
           <T k="modal.viewCert" />:{' '}
-          <a
-            href={course.url as string}
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <T es={course.name} en={en.courses[i]?.name ?? course.name} />
-          </a>
+          {courseLinks.map((course, i) => (
+            <Fragment>
+              {i > 0 ? ', ' : ''}
+              <a
+                href={course.url as string}
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                <T es={course.esName} en={course.enName} />
+              </a>
+            </Fragment>
+          ))}
         </p>
-      ))
+      )
     }
   </header>
 
