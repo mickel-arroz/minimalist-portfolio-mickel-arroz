@@ -45,14 +45,16 @@ export const cv = {
       summary:
         'Desarrollando enfocado en crear soluciones personalizadas siguiendo patrones de diseño, buenas prácticas de accesibilidad y UX. Trabajando con clientes internacionales, donde destaca mi participación en la obtención del Premio de Oro en la categoría "Experiencia del Cliente" en los premios Fintech Americas 2026 junto a Mercantil Seguros. Además, de ser parte del desarrollo de las Landing Pages para Venezuela y Panamá, así como de la creación de diversas aplicaciones "backoffice" para la gestión de sus múltiples procesos internos.',
       details: `
-<p><strong>Avila Tek</strong> es una empresa de desarrollo de software e inteligencia artificial enfocada en soluciones a la medida para clientes empresariales. Dentro del equipo me desempeño como <strong>Frontend Engineer</strong>, construyendo aplicaciones web de alto rendimiento con un enfoque constante en interfaces responsivas, accesibles y centradas en la <strong>Experiencia del Usuario (UX/UI)</strong>. Mi objetivo principal es traducir los requisitos del negocio en interfaces funcionales y agradables que satisfacen eficientemente las necesidades específicas de cada cliente.</p>
-<p>Trabajo activamente para clientes clave como <strong>Mercantil Seguros</strong>, donde opero en un entorno de alta demanda que abarca usuarios tanto en <strong>Venezuela</strong> como en <strong>Panamá</strong>. Mis responsabilidades principales incluyen el desarrollo y optimización del <strong>Portal del Cliente</strong> y del <strong>Backoffice</strong> de gestión de la plataforma, colaborando en equipo bajo metodologías ágiles y control de versiones con Git.</p>
+<p><strong>Avila Tek</strong> es una empresa de desarrollo de software enfocada en soluciones a la medida para clientes empresariales. Dentro del equipo me desempeño como <strong>Frontend Engineer</strong>, con conocimiento en Backend, adentrandome en el area FullStack. Me enfoco en construir aplicaciones web de alto rendimiento con un enfoque constante en interfaces responsivas, accesibles y centradas en la <strong>Experiencia del Usuario (UX/UI)</strong>, ademas de codigo modular y escalable para futuras interacciones y que los futuros compañeros puedan mantener y entender facilmente el codigo. Mi objetivo principal es traducir los requisitos del negocio en interfaces funcionales y agradables que satisfacen eficientemente las necesidades específicas de cada cliente.</p>
+<p>Trabajo activamente para clientes empresariales internacionales, como por ejemplo,<strong>Mercantil Seguros</strong>, donde opero en un entorno de alta demanda que abarca usuarios tanto en <strong>Venezuela</strong> como en <strong>Panamá</strong>. Mis responsabilidades principales incluyen el desarrollo y optimización de <strong>Portales de Clientes</strong> y de <strong>Backoffice</strong> de gestión de la plataforma, colaborando en equipo bajo metodologías ágiles y control de versiones con Git.</p>
+<div data-gallery="/images/work/fintech-americas-2026.png" data-alt="Premio de Oro Fintech Americas 2026 - Mercantil Seguros"></div>
 <h4>Aportes y valor agregado</h4>
 <ul>
   <li><strong>Reconocimiento internacional:</strong> mi contribución al desarrollo de la "Plataforma de Comercialización Digital de Seguros" ayudó a que el proyecto obtuviera el <strong>Premio de Oro</strong> en la categoría "Experiencia del Cliente" en los Premios País a los Innovadores Financieros en las Américas 2026 de <strong>Fintech Americas</strong>, destacando entre más de 350 nominaciones.</li>
-  <li><strong>Producto entregado:</strong> participé en la construcción de las <strong>Landing Pages</strong> de Venezuela y Panamá y de múltiples aplicaciones de <strong>backoffice</strong> para la gestión de procesos internos del cliente.</li>
-  <li><strong>Calidad del código:</strong> mi desarrollo sigue rigurosamente patrones de diseño y buenas prácticas de la industria, entregando código limpio, modular y escalable que facilita el mantenimiento y la integración de nuevas funcionalidades.</li>
-  <li><strong>Enfoque en el usuario:</strong> combino la destreza técnica de Front-End con una perspectiva de diseño centrada en la accesibilidad, asegurando que cada componente eleve la calidad del producto final.</li>
+
+  <li><strong>Productos entregados:</strong> participé en la construcción de las <strong>Landing Pages</strong> de Venezuela y Panamá y de múltiples aplicaciones de <strong>backoffice</strong> para la gestión de procesos internos del cliente. Adicionalemente participe en el desarrollo del rebranding del banco Venezolano de Credito y su rama Cayman Branch, siendo parte del desarrollo de las nuevas landing pages.</li>
+  <li><strong>Calidad del código:</strong> mi desarrollo sigue rigurosamente patrones de diseño y buenas prácticas de la industria, entregando código limpio, modular y escalable que facilita el mantenimiento y la integración de nuevas funcionalidades. Adoptando nuevas metodologias y herramientas constantemente como tambien en el area de la IA.</li>
+  <li><strong>Enfoque en el usuario:</strong> combino la destreza técnica de Front-End con una perspectiva de diseño centrada en la accesibilidad, asegurando que cada componente eleve la calidad del producto final. Y unas bases solidas en el area Backend, aportandome flexibilidad y criterio amplio en el area.</li>
 </ul>
 `,
       highlights: ['Next.js', 'TypeScript', 'Tailwind', 'Patrones de Diseño'],
@@ -69,7 +71,7 @@ export const cv = {
 <p>En <strong>PwC Venezuela</strong>, firma miembro de una de las mayores redes de servicios profesionales del mundo, me desempeñé como <strong>Asistente</strong> en el área de <strong>Risk Assurance Services (RAS)</strong>. Me enfoqué en la auditoría de servidores y sistemas informáticos, asegurando la integridad del sistema y el cumplimiento de las mejores prácticas y recomendaciones de seguridad de la información, con especialización en clientes del sector financiero y bancario.</p>
 <h4>Logros clave y valor agregado</h4>
 <ul>
-  <li><strong>Seguridad y cumplimiento:</strong> ejecuté auditorías críticas que garantizaron el cumplimiento normativo y la integridad de los datos en entornos bancarios complejos, fortaleciendo la confiabilidad operativa de nuestros clientes ante los entes reguladores.</li>
+  <li><strong>Seguridad y cumplimiento:</strong> ejecuté auditorías que garantizaron el cumplimiento normativo y la integridad de los datos en entornos bancarios complejos, fortaleciendo la confiabilidad operativa de nuestros clientes ante los entes reguladores.</li>
   <li><strong>Gestión de datos:</strong> me integré al equipo de manejo y gestión de datos, con foco en la limpieza, depuración y análisis de asientos y cuentas de empresas, entregando cálculos y análisis precisos y fiables para la toma de decisiones estratégicas del cliente.</li>
   <li><strong>Desarrollo de software interno:</strong> asumí el rol de Desarrollador para productos internos de PwC Venezuela, implementando nuevas funcionalidades y realizando mantenimiento esencial que optimizó procesos internos y la eficiencia operativa de la firma.</li>
 </ul>
@@ -95,6 +97,7 @@ export const cv = {
         'Como parte de mi compromiso con el desarrollo de la comunidad, desempeñé el rol de Docente, impartiendo clases a estudiantes de Educación Secundaria. Con enfoque en enseñar sobre programación web básica, lógica de programación y conceptos básicos de tecnología.',
       details: `
 <p><strong>Fe y Alegría</strong> es un movimiento de Educación Popular y Promoción Social presente en Venezuela con más de 350 centros educativos que atienden a más de 100.000 estudiantes en todo el país. Como parte de mi compromiso con el Servicio Comunitario, desempeño el rol de docente en distintos institutos asociados a esta organización ubicados en Caracas, Venezuela, impartiendo clases a estudiantes del liceo/bachillerato. Me especializo en enseñar sobre programación, desarrollo de software y conceptos básicos de la tecnología.</p>
+<div data-gallery="/images/work/fe-y-alegria.jpg" data-alt="Impartiendo clases de programación en Fe y Alegría"></div>
 <p>En el ámbito de la programación, me enfoco en proporcionar conocimientos sólidos sobre los principios fundamentales de la programación, destacando temas esenciales como el diseño de páginas web y sus elementos constituyentes. Abordo lenguajes clave como HTML para el marcado, CSS para estilos y JavaScript para la programación, utilizando métodos interactivos y dinámicos que mantienen el interés y entusiasmo de los jóvenes.</p>
 <p>Paralelamente, en la enseñanza de los componentes de la computadora, les proporciono una comprensión fundamental del funcionamiento interno de una computadora. Exploro la función de cada componente y la relación entre ellos, con el objetivo de que los estudiantes adquieran una noción básica sobre la estructura de una computadora, incluyendo el mantenimiento físico.</p>
 <p>Mi enfoque educativo se centra no solo en transmitir información, sino también en fomentar la participación activa y el aprendizaje práctico. Estoy comprometido a proporcionar a los estudiantes no solo conocimientos teóricos, sino también habilidades prácticas esenciales para su desarrollo académico y profesional.</p>
@@ -111,9 +114,10 @@ export const cv = {
       startDate: null,
       endDate: '09-30-2025',
       details: `
-<p>El programa <strong>FullStackOpen</strong> de la <strong>Universidad de Helsinki</strong> es una certificación universitaria en desarrollo web Full Stack moderno, gratuita y reconocida internacionalmente.</p>
+<p>El programa <strong>FullStackOpen</strong> de la <strong>Universidad de Helsinki</strong> es una certificación universitaria en desarrollo web FullStack moderno, gratuita y reconocida internacionalmente, debido a las prestigiosas instituciones que lo respaldan. Enfocada en la enseñanza de las tecnologías más relevantes en el área de desarrollo web, con un enfoque laboral y metodologias agiles.</p>
+<div data-gallery="/images/education/fullstackopen.png" data-alt="FullStackOpen - Universidad de Helsinki"></div>
 <h4>En qué consiste</h4>
-<p>Un recorrido totalmente práctico por el stack de JavaScript, construyendo aplicaciones reales en cada módulo y aplicando buenas prácticas profesionales de la industria.</p>
+<p>Un recorrido totalmente práctico por el stack de JavaScript, y otras tecnologias complementarias y usadas en el area profesional de gran utilidad, construyendo aplicaciones reales en cada módulo y aplicando buenas prácticas profesionales de la industria y obteniendo herramientas para desembolberme en distintos requerimientos.</p>
 <h4>Lo que enseña</h4>
 <ul>
   <li>Fundamentos de la web e introducción a <strong>React</strong>: componentes, estado y props.</li>
@@ -138,15 +142,21 @@ export const cv = {
       startDate: null,
       endDate: null,
       details: `
-<p>La <strong>Universidad Católica Andrés Bello (UCAB)</strong> es una de las universidades privadas más prestigiosas de Venezuela. Actualmente curso la carrera de <strong>Ingeniería en Informática</strong>.</p>
+<p>La <strong>Universidad Católica Andrés Bello (UCAB)</strong> es una de las universidades privadas más prestigiosas de Venezuela. Actualmente curso la carrera de <strong>Ingeniería en Informática</strong>, formación que me proporciona una base sólida en ingeniería de software y en la resolución analítica de problemas.</p>
 <h4>En qué consiste</h4>
 <p>Una formación integral que combina fundamentos de ingeniería con especialización en computación y desarrollo de software.</p>
-<h4>Lo que enseña</h4>
+<h4>Habilidades técnicas clave</h4>
 <ul>
-  <li>Programación, estructuras de datos y <strong>algoritmos</strong>.</li>
-  <li>Bases de datos, redes y sistemas operativos.</li>
-  <li>Ingeniería de software, <strong>patrones de diseño</strong> y gestión de proyectos.</li>
-  <li>Matemáticas, lógica y arquitectura de computadores.</li>
+  <li><strong>Fundamentos analíticos:</strong> dominio de <strong>Cálculo</strong> y <strong>Estadística</strong>, junto a lógica y matemáticas, esenciales para la resolución eficaz de problemas.</li>
+  <li><strong>Desarrollo de software:</strong> programación, estructuras de datos y <strong>algoritmos</strong>, con experiencia en <strong>POO</strong> (Java/C++) y desarrollo Front-End (JavaScript, React, Next.js).</li>
+  <li><strong>Sistemas:</strong> bases de datos (<strong>SQL/NoSQL</strong>), redes, sistemas operativos, <strong>ciberseguridad</strong> y arquitectura de computadores.</li>
+  <li><strong>Ingeniería de software:</strong> <strong>patrones de diseño</strong>, modelado con <strong>UML</strong> y gestión de proyectos.</li>
+</ul>
+<h4>Valor profesional</h4>
+<ul>
+  <li>Participación activa en proyectos de desarrollo en equipo, aplicando <strong>metodologías ágiles</strong> y modelado UML.</li>
+  <li>Capacidad probada para el análisis profundo de problemas y la respuesta efectiva ante adversidades.</li>
+  <li>Mi valor reside en fusionar el <strong>rigor analítico</strong> con la destreza técnica, asegurando la entrega de <strong>soluciones escalables</strong>.</li>
 </ul>
 `,
       courses: [],
@@ -467,16 +477,17 @@ export const cv = {
       type: ProjectType.Primary,
       github: 'https://github.com/mickel-arroz/bolivar-convert',
       description:
-        'Aplicación web instalable para consultar las tasas de cambio del Bolívar, reuniendo la tasa oficial del BCV y la del mercado paralelo en un mismo lugar. Incluye conversor de monedas, divisor de facturas entre varias personas y una billetera para el control de tus finanzas, con tus datos sincronizados en la nube.',
+        'Aplicación web instalable para convertir las tasas de cambio del Bolívar, reuniendo la tasa oficial del BCV y la del mercado paralelo en un mismo lugar. Incluye conversor de monedas, divisor de facturas y una billetera para el control de tus finanzas, con tus datos sincronizados en la nube.',
       details: `
 <p>Un proyecto personal completo: una app web <strong>instalable (PWA)</strong> para consultar y trabajar con las tasas de cambio del <strong>Bolívar venezolano</strong> en tiempo real, resolviendo un problema real del día a día en Venezuela.</p>
 <h4>Qué construí</h4>
 <ul>
-  <li><strong>Scraper propio en Python</strong>: obtiene la tasa oficial del <strong>BCV</strong> (BeautifulSoup) y calcula la <strong>mediana del P2P de Binance</strong> sobre el top 20 de comerciantes verificados, evitando que los valores atípicos distorsionen el precio real del mercado.</li>
+  <li><strong>Scraper propio en Python</strong>: obtiene la tasa oficial del <strong>BCV</strong> y calcula la <strong>mediana del P2P de Binance</strong> sobre el top 20 de comerciantes verificados, evitando que los valores atípicos distorsionen el precio real del mercado.</li>
   <li><strong>Conversor y divisor de cuentas</strong>: conversión entre Bs, USD y EUR, y reparto de la cuenta entre varias personas incluyendo IVA y propina de forma proporcional.</li>
   <li><strong>Billetera personal</strong>: gestión de cuentas, ingresos y gastos con categorías, estadísticas y traspasos con conversión automática.</li>
   <li><strong>Autenticación y nube</strong> con <strong>Supabase</strong>, migración de datos locales a la nube y caché del histórico de tasas en <strong>Redis</strong>.</li>
 </ul>
+<div data-gallery="/images/projects/bolivar-convert/1.png|/images/projects/bolivar-convert/2.png|/images/projects/bolivar-convert/3.png" data-alt="Bolívar Convert"></div>
 <h4>El valor para el usuario</h4>
 <ul>
   <li><strong>Una sola fuente confiable</strong>: reúne la tasa oficial (BCV) y la del mercado paralelo en un mismo lugar, siempre actualizadas.</li>

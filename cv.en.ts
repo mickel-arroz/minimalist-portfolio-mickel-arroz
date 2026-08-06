@@ -45,14 +45,16 @@ export const cv = {
       summary:
         'Focused on building tailor-made solutions following design patterns and accessibility and UX best practices. Working with international clients, where I contributed to winning the Gold Award in the "Customer Experience" category at the Fintech Americas 2026 awards alongside Mercantil Seguros. I also took part in developing the Landing Pages for Venezuela and Panama, as well as building several "backoffice" applications to manage their internal processes.',
       details: `
-<p><strong>Avila Tek</strong> is a software development and artificial intelligence company focused on custom, tailor-made solutions for enterprise clients. As part of the team I work as a <strong>Frontend Engineer</strong>, building high-performance web applications with a constant focus on responsive, accessible interfaces centered on <strong>User Experience (UX/UI)</strong>. My main goal is to translate business requirements into functional, pleasant interfaces that efficiently meet each client's specific needs.</p>
-<p>I actively work for key clients such as <strong>Mercantil Seguros</strong>, operating in a high-demand environment that serves users in both <strong>Venezuela</strong> and <strong>Panama</strong>. My core responsibilities include developing and optimizing the <strong>Customer Portal</strong> and the management <strong>Backoffice</strong> of the platform, collaborating as a team under agile methodologies and version control with Git.</p>
+<p><strong>Avila Tek</strong> is a software development company focused on custom, tailor-made solutions for enterprise clients. As part of the team I work as a <strong>Frontend Engineer</strong>, with Backend knowledge, moving into the FullStack area. I focus on building high-performance web applications with a constant focus on responsive, accessible interfaces centered on <strong>User Experience (UX/UI)</strong>, along with modular and scalable code ready for future iterations that future teammates can easily maintain and understand. My main goal is to translate business requirements into functional, pleasant interfaces that efficiently meet each client's specific needs.</p>
+<p>I actively work for international enterprise clients, such as <strong>Mercantil Seguros</strong>, operating in a high-demand environment that serves users in both <strong>Venezuela</strong> and <strong>Panama</strong>. My core responsibilities include developing and optimizing <strong>Customer Portals</strong> and the management <strong>Backoffice</strong> of the platform, collaborating as a team under agile methodologies and version control with Git.</p>
+<div data-gallery="/images/work/fintech-americas-2026.png" data-alt="Gold Award Fintech Americas 2026 - Mercantil Seguros"></div>
 <h4>Contributions and added value</h4>
 <ul>
   <li><strong>International recognition:</strong> my contribution to the "Digital Insurance Distribution Platform" helped the project win the <strong>Gold Award</strong> in the "Customer Experience" category at the Fintech Americas 2026 Country Awards for Financial Innovators in the Americas, standing out among more than 350 nominations.</li>
-  <li><strong>Delivered product:</strong> I took part in building the <strong>Landing Pages</strong> for Venezuela and Panama and several <strong>backoffice</strong> applications to manage the client's internal processes.</li>
-  <li><strong>Code quality:</strong> my work rigorously follows design patterns and industry best practices, delivering clean, modular and scalable code that eases maintenance and the integration of new features.</li>
-  <li><strong>User-centered focus:</strong> I blend Front-End technical skill with an accessibility-driven design perspective, making sure every component raises the quality of the final product.</li>
+
+  <li><strong>Delivered products:</strong> I took part in building the <strong>Landing Pages</strong> for Venezuela and Panama and several <strong>backoffice</strong> applications to manage the client's internal processes. Additionally, I took part in the rebranding of Venezolano de Crédito bank and its Cayman Branch, contributing to the development of the new landing pages.</li>
+  <li><strong>Code quality:</strong> my work rigorously follows design patterns and industry best practices, delivering clean, modular and scalable code that eases maintenance and the integration of new features. Constantly adopting new methodologies and tools, including in the AI space.</li>
+  <li><strong>User-centered focus:</strong> I blend Front-End technical skill with an accessibility-driven design perspective, making sure every component raises the quality of the final product. Along with solid Backend foundations, giving me flexibility and broad judgment in the area.</li>
 </ul>
 `,
       highlights: ['Next.js', 'TypeScript', 'Tailwind', 'Design Patterns'],
@@ -69,7 +71,7 @@ export const cv = {
 <p>At <strong>PwC Venezuela</strong>, a member firm of one of the world's largest professional services networks, I worked as an <strong>Associate</strong> in the <strong>Risk Assurance Services (RAS)</strong> area. I focused on auditing servers and information systems, ensuring system integrity and compliance with information-security best practices, specializing in clients from the financial and banking sector.</p>
 <h4>Key achievements and added value</h4>
 <ul>
-  <li><strong>Security and compliance:</strong> I ran critical audits that ensured regulatory compliance and data integrity in complex banking environments, strengthening our clients' operational reliability before regulators.</li>
+  <li><strong>Security and compliance:</strong> I ran audits that ensured regulatory compliance and data integrity in complex banking environments, strengthening our clients' operational reliability before regulators.</li>
   <li><strong>Data management:</strong> I joined the data-handling team, focusing on cleaning, refining and analyzing company entries and accounts, delivering accurate and reliable calculations for the client's strategic decision-making.</li>
   <li><strong>Internal software development:</strong> I took on the role of Developer for PwC Venezuela's internal products, implementing new features and performing essential maintenance that optimized internal processes and the firm's operational efficiency.</li>
 </ul>
@@ -95,6 +97,7 @@ export const cv = {
         'As part of my commitment to community development, I served as a Teacher, giving classes to secondary-school students. Focused on teaching basic web programming, programming logic and fundamental technology concepts.',
       details: `
 <p><strong>Fe y Alegría</strong> is a Popular Education and Social Promotion movement present in Venezuela with more than 350 educational centers serving over 100,000 students across the country. As part of my commitment to Community Service, I serve as a teacher at several institutes associated with this organization located in Caracas, Venezuela, teaching high-school students. I specialize in teaching programming, software development and the fundamentals of technology.</p>
+<div data-gallery="/images/work/fe-y-alegria.jpg" data-alt="Teaching programming classes at Fe y Alegría"></div>
 <p>In the programming area, I focus on providing a solid understanding of the fundamental principles of programming, highlighting essential topics such as web page design and its building blocks. I cover key languages like HTML for markup, CSS for styling and JavaScript for programming, using interactive and dynamic methods that keep young people engaged and motivated.</p>
 <p>In parallel, when teaching computer components, I give them a fundamental understanding of how a computer works internally. I explore the role of each component and how they relate to one another, so that students gain a basic notion of a computer's structure, including physical maintenance.</p>
 <p>My teaching approach is centered not only on conveying information, but also on encouraging active participation and hands-on learning. I am committed to giving students not just theoretical knowledge, but also the practical skills essential for their academic and professional growth.</p>
@@ -111,9 +114,10 @@ export const cv = {
       startDate: null,
       endDate: '09-30-2025',
       details: `
-<p>The <strong>FullStackOpen</strong> program by the <strong>University of Helsinki</strong> is a free, internationally recognized university certification in modern Full Stack web development.</p>
+<p>The <strong>FullStackOpen</strong> program by the <strong>University of Helsinki</strong> is a free, internationally recognized university certification in modern FullStack web development, backed by the prestigious institutions that support it. Focused on teaching the most relevant technologies in web development, with a job-oriented approach and agile methodologies.</p>
+<div data-gallery="/images/education/fullstackopen.png" data-alt="FullStackOpen - University of Helsinki"></div>
 <h4>What it is</h4>
-<p>A fully hands-on journey through the JavaScript stack, building real applications in every module and applying professional industry best practices.</p>
+<p>A fully hands-on journey through the JavaScript stack, along with other highly useful complementary technologies used in the professional field, building real applications in every module, applying professional industry best practices and gaining tools to handle a wide range of requirements.</p>
 <h4>What it teaches</h4>
 <ul>
   <li>Web fundamentals and an introduction to <strong>React</strong>: components, state and props.</li>
@@ -138,15 +142,21 @@ export const cv = {
       startDate: null,
       endDate: null,
       details: `
-<p><strong>Andrés Bello Catholic University (UCAB)</strong> is one of the most prestigious private universities in Venezuela. I am currently pursuing a degree in <strong>Computer Engineering</strong>.</p>
+<p><strong>Andrés Bello Catholic University (UCAB)</strong> is one of the most prestigious private universities in Venezuela. I am currently pursuing a degree in <strong>Computer Engineering</strong>, an education that gives me a solid foundation in software engineering and analytical problem-solving.</p>
 <h4>What it is</h4>
 <p>A comprehensive education that combines engineering foundations with a specialization in computing and software development.</p>
-<h4>What it teaches</h4>
+<h4>Key technical skills</h4>
 <ul>
-  <li>Programming, data structures and <strong>algorithms</strong>.</li>
-  <li>Databases, networks and operating systems.</li>
-  <li>Software engineering, <strong>design patterns</strong> and project management.</li>
-  <li>Mathematics, logic and computer architecture.</li>
+  <li><strong>Analytical foundations:</strong> command of <strong>Calculus</strong> and <strong>Statistics</strong>, along with logic and mathematics, essential for effective problem-solving.</li>
+  <li><strong>Software development:</strong> programming, data structures and <strong>algorithms</strong>, with experience in <strong>OOP</strong> (Java/C++) and Front-End development (JavaScript, React, Next.js).</li>
+  <li><strong>Systems:</strong> databases (<strong>SQL/NoSQL</strong>), networks, operating systems, <strong>cybersecurity</strong> and computer architecture.</li>
+  <li><strong>Software engineering:</strong> <strong>design patterns</strong>, <strong>UML</strong> modeling and project management.</li>
+</ul>
+<h4>Professional value</h4>
+<ul>
+  <li>Active participation in team development projects, applying <strong>agile methodologies</strong> and UML modeling.</li>
+  <li>Proven ability for deep problem analysis and effective response to adversity.</li>
+  <li>My value lies in merging <strong>analytical rigor</strong> with technical skill, ensuring the delivery of <strong>scalable solutions</strong>.</li>
 </ul>
 `,
       courses: [],
@@ -467,16 +477,17 @@ export const cv = {
       type: ProjectType.Primary,
       github: 'https://github.com/mickel-arroz/bolivar-convert',
       description:
-        'Installable web app to check the Venezuelan Bolívar exchange rates, bringing the official BCV rate and the parallel-market rate together in one place. It includes a currency converter, a bill splitter for several people and a wallet for the control of your finances, with your data synced in the cloud.',
+        'Installable web app to convert the Venezuelan Bolívar exchange rates, bringing the official BCV rate and the parallel-market rate together in one place. It includes a currency converter, a bill splitter and a wallet for the control of your finances, with your data synced in the cloud.',
       details: `
 <p>A complete personal project: an <strong>installable web app (PWA)</strong> to check and work with the <strong>Venezuelan Bolívar</strong> exchange rates in real time, solving a real day-to-day problem in Venezuela.</p>
 <h4>What I built</h4>
 <ul>
-  <li><strong>Custom Python scraper</strong>: fetches the official <strong>BCV</strong> rate (BeautifulSoup) and computes the <strong>median of Binance P2P</strong> over the top 20 verified merchants, preventing outliers from distorting the real market price.</li>
+  <li><strong>Custom Python scraper</strong>: fetches the official <strong>BCV</strong> rate and computes the <strong>median of Binance P2P</strong> over the top 20 verified merchants, preventing outliers from distorting the real market price.</li>
   <li><strong>Converter and bill splitter</strong>: conversion between Bs, USD and EUR, and splitting the bill among several people including VAT and tip proportionally.</li>
   <li><strong>Personal wallet</strong>: managing accounts, income and expenses with categories, statistics and transfers with automatic conversion.</li>
   <li><strong>Authentication and cloud</strong> with <strong>Supabase</strong>, local-to-cloud data migration and rate-history caching in <strong>Redis</strong>.</li>
 </ul>
+<div data-gallery="/images/projects/bolivar-convert/1.png|/images/projects/bolivar-convert/2.png|/images/projects/bolivar-convert/3.png" data-alt="Bolívar Convert"></div>
 <h4>The value for the user</h4>
 <ul>
   <li><strong>One reliable source</strong>: brings the official rate (BCV) and the parallel-market rate together in one place, always up to date.</li>
