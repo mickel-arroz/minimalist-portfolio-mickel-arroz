@@ -463,6 +463,32 @@ export const cv = {
   references: [],
   projects: [
     {
+      name: 'Bolívar Convert',
+      type: ProjectType.Primary,
+      github: 'https://github.com/mickel-arroz/bolivar-convert',
+      description:
+        'Installable web app to check the Venezuelan Bolívar exchange rates, bringing the official BCV rate and the parallel-market rate together in one place. It includes a currency converter, a bill splitter for several people and a wallet for the control of your finances, with your data synced in the cloud.',
+      details: `
+<p>A complete personal project: an <strong>installable web app (PWA)</strong> to check and work with the <strong>Venezuelan Bolívar</strong> exchange rates in real time, solving a real day-to-day problem in Venezuela.</p>
+<h4>What I built</h4>
+<ul>
+  <li><strong>Custom Python scraper</strong>: fetches the official <strong>BCV</strong> rate (BeautifulSoup) and computes the <strong>median of Binance P2P</strong> over the top 20 verified merchants, preventing outliers from distorting the real market price.</li>
+  <li><strong>Converter and bill splitter</strong>: conversion between Bs, USD and EUR, and splitting the bill among several people including VAT and tip proportionally.</li>
+  <li><strong>Personal wallet</strong>: managing accounts, income and expenses with categories, statistics and transfers with automatic conversion.</li>
+  <li><strong>Authentication and cloud</strong> with <strong>Supabase</strong>, local-to-cloud data migration and rate-history caching in <strong>Redis</strong>.</li>
+</ul>
+<h4>The value for the user</h4>
+<ul>
+  <li><strong>One reliable source</strong>: brings the official rate (BCV) and the parallel-market rate together in one place, always up to date.</li>
+  <li><strong>Useful offline</strong>: being installable (PWA), it works like a native app and keeps running even with no internet.</li>
+  <li><strong>Everyday tools</strong>: convert amounts instantly, split the bill among several people and track your finances in Bs, USD and EUR.</li>
+  <li><strong>Your data on every device</strong>: cloud sync keeps your wallet and history available wherever you sign in.</li>
+</ul>
+`,
+      highlights: ['Next.js', 'TypeScript', 'Python', 'Supabase', 'PWA'],
+      url: 'https://bolivar-convert.vercel.app',
+    },
+    {
       name: 'Ecommerce BackEnd',
       type: ProjectType.Practice,
       github: 'https://github.com/mickel-arroz/avila-back-mickel_arroz',

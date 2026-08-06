@@ -463,6 +463,32 @@ export const cv = {
   references: [],
   projects: [
     {
+      name: 'Bolívar Convert',
+      type: ProjectType.Primary,
+      github: 'https://github.com/mickel-arroz/bolivar-convert',
+      description:
+        'Aplicación web instalable para consultar las tasas de cambio del Bolívar, reuniendo la tasa oficial del BCV y la del mercado paralelo en un mismo lugar. Incluye conversor de monedas, divisor de facturas entre varias personas y una billetera para el control de tus finanzas, con tus datos sincronizados en la nube.',
+      details: `
+<p>Un proyecto personal completo: una app web <strong>instalable (PWA)</strong> para consultar y trabajar con las tasas de cambio del <strong>Bolívar venezolano</strong> en tiempo real, resolviendo un problema real del día a día en Venezuela.</p>
+<h4>Qué construí</h4>
+<ul>
+  <li><strong>Scraper propio en Python</strong>: obtiene la tasa oficial del <strong>BCV</strong> (BeautifulSoup) y calcula la <strong>mediana del P2P de Binance</strong> sobre el top 20 de comerciantes verificados, evitando que los valores atípicos distorsionen el precio real del mercado.</li>
+  <li><strong>Conversor y divisor de cuentas</strong>: conversión entre Bs, USD y EUR, y reparto de la cuenta entre varias personas incluyendo IVA y propina de forma proporcional.</li>
+  <li><strong>Billetera personal</strong>: gestión de cuentas, ingresos y gastos con categorías, estadísticas y traspasos con conversión automática.</li>
+  <li><strong>Autenticación y nube</strong> con <strong>Supabase</strong>, migración de datos locales a la nube y caché del histórico de tasas en <strong>Redis</strong>.</li>
+</ul>
+<h4>El valor para el usuario</h4>
+<ul>
+  <li><strong>Una sola fuente confiable</strong>: reúne la tasa oficial (BCV) y la del mercado paralelo en un mismo lugar, siempre actualizadas.</li>
+  <li><strong>Útil sin conexión</strong>: al ser instalable (PWA) se usa como una app nativa y sigue funcionando aunque no haya internet.</li>
+  <li><strong>Herramientas para el día a día</strong>: convertir montos al instante, dividir la cuenta entre varios y llevar el control de tus finanzas en Bs, USD y EUR.</li>
+  <li><strong>Tus datos en todos tus dispositivos</strong>: la sincronización en la nube mantiene tu billetera e historial disponibles donde inicies sesión.</li>
+</ul>
+`,
+      highlights: ['Next.js', 'TypeScript', 'Python', 'Supabase', 'PWA'],
+      url: 'https://bolivar-convert.vercel.app',
+    },
+    {
       name: 'Ecommers BackEnd',
       type: ProjectType.Practice,
       github: 'https://github.com/mickel-arroz/avila-back-mickel_arroz',
