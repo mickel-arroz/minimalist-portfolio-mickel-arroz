@@ -12,7 +12,7 @@ export const cv = {
     phone: '584242382439',
     url: null,
     summary:
-      'Nice to meet you! I am Mickel, a lover of programming, technology and personal growth. A Computer Engineering student with professional experience in software and web application development, problem analysis and project management. Following the philosophy of never giving up and facing challenges stoically, pushing myself to grow and sharpen my skills. I aim to build solutions that make an impact and to connect with fellow professionals.',
+      'Nice to meet you! I am Mickel, or Mr.Rice, a lover of programming, technology and personal growth. A Software Engineer with professional experience in software and web application development, problem analysis, project management and AI-first workflows. Following the philosophy of never ceasing to learn and facing challenges stoically, pushing myself to grow and sharpen my skills. I aim to build solutions that make an impact and to connect with fellow professionals.',
     location: {
       city: 'Caracas',
       region: 'Venezuela',
@@ -38,14 +38,14 @@ export const cv = {
   work: [
     {
       name: 'Avila Tek',
-      position: 'Frontend Engineer Junior',
+      position: 'Semi Senior I Software Engineer',
       url: 'https://www.avilatek.com/',
       startDate: '06-16-2025',
       endDate: null,
       summary:
-        'Focused on building tailor-made solutions following design patterns and accessibility and UX best practices. Working with international clients, where I contributed to winning the Gold Award in the "Customer Experience" category at the Fintech Americas 2026 awards alongside Mercantil Seguros. I also took part in developing the Landing Pages for Venezuela and Panama, as well as building several "backoffice" applications to manage their internal processes.',
+        'I work as a Software Engineer, an expert in AI workflows and in scaling software development with AI. I build tailor-made solutions for international clients, following design patterns and accessibility and UX best practices. I contributed to winning the Gold Award in the "Customer Experience" category at Fintech Americas 2026 alongside Mercantil Seguros. I also helped develop their Landing Pages for Venezuela and Panama and several "backoffice" applications for their internal processes.',
       details: `
-<p><strong>Avila Tek</strong> is a software development company focused on custom, tailor-made solutions for enterprise clients. As part of the team I work as a <strong>Frontend Engineer</strong>, with Backend knowledge, moving into the FullStack area. I focus on building high-performance web applications with a constant focus on responsive, accessible interfaces centered on <strong>User Experience (UX/UI)</strong>, along with modular and scalable code ready for future iterations that future teammates can easily maintain and understand. My main goal is to translate business requirements into functional, pleasant interfaces that efficiently meet each client's specific needs.</p>
+<p><strong>Avila Tek</strong> is a software development company focused on custom, tailor-made solutions for enterprise clients. I joined the team as a <strong>Frontend Engineer Junior</strong> and in August 2026 I was promoted to <strong>Semi Senior I Software Engineer</strong>, in recognition of my achievements and knowledge. I focus on building high-performance web applications with a constant focus on responsive, accessible interfaces centered on <strong>User Experience (UX/UI)</strong>, along with modular and scalable code ready for future iterations that future teammates can easily maintain and understand. My main goal is to translate business requirements into functional, pleasant interfaces that efficiently meet each client's specific needs.</p>
 <p>I actively work for international enterprise clients, such as <strong>Mercantil Seguros</strong>, operating in a high-demand environment that serves users in both <strong>Venezuela</strong> and <strong>Panama</strong>. My core responsibilities include developing and optimizing <strong>Customer Portals</strong> and the management <strong>Backoffice</strong> of the platform, collaborating as a team under agile methodologies and version control with Git.</p>
 <div data-gallery="/images/work/fintech-americas-2026.png" data-alt="Gold Award Fintech Americas 2026 - Mercantil Seguros"></div>
 <h4>Contributions and added value</h4>
@@ -53,8 +53,10 @@ export const cv = {
   <li><strong>International recognition:</strong> my contribution to the "Digital Insurance Distribution Platform" helped the project win the <strong>Gold Award</strong> in the "Customer Experience" category at the Fintech Americas 2026 Country Awards for Financial Innovators in the Americas, standing out among more than 350 nominations.</li>
 
   <li><strong>Delivered products:</strong> I took part in building the <strong>Landing Pages</strong> for Venezuela and Panama and several <strong>backoffice</strong> applications to manage the client's internal processes. Additionally, I took part in the rebranding of Venezolano de Crédito bank and its Cayman Branch, contributing to the development of the new landing pages.</li>
-  <li><strong>Code quality:</strong> my work rigorously follows design patterns and industry best practices, delivering clean, modular and scalable code that eases maintenance and the integration of new features. Constantly adopting new methodologies and tools, including in the AI space.</li>
-  <li><strong>User-centered focus:</strong> I blend Front-End technical skill with an accessibility-driven design perspective, making sure every component raises the quality of the final product. Along with solid Backend foundations, giving me flexibility and broad judgment in the area.</li>
+  <li><strong>Expert in AI workflows:</strong> I integrate AI across the whole development cycle, from shaping requirements and planning to coding, testing, reviewing and documenting. I work with <strong>coding agents</strong> guided by clear specs, project context and acceptance criteria.</li>
+  <li><strong>Scaling with AI:</strong> I apply AI to scale development capacity: I automate repetitive tasks, split work into parts that can move forward in parallel and turn what works into reusable workflows. Always with human review, so that moving faster does not take away from product quality or security.</li>
+  <li><strong>Code quality:</strong> my work rigorously follows design patterns and industry best practices, delivering clean, modular and scalable code that eases maintenance and the integration of new features.</li>
+  <li><strong>User-centered focus:</strong> I blend technical skill with an accessibility-driven design perspective. By working on both the interface and the backend, I take care of the experience end to end: every screen should be clear, and what sits behind it should respond well.</li>
 </ul>
 `,
       highlights: ['Next.js', 'TypeScript', 'Tailwind', 'Design Patterns'],
@@ -107,12 +109,39 @@ export const cv = {
   ],
   education: [
     {
+      institution: 'Andrés Bello Catholic University',
+      url: 'https://www.ucab.edu.ve/',
+      area: 'Computer Engineering',
+      studyType: 'University',
+      startDate: null,
+      endDate: '03-01-2027',
+      details: `
+<p><strong>Andrés Bello Catholic University (UCAB)</strong> is one of the most prestigious private universities in Venezuela. There I studied <strong>Computer Engineering</strong>, an education that gives me a solid foundation in software engineering and analytical problem-solving.</p>
+<h4>What it is</h4>
+<p>A comprehensive education that combines engineering foundations with a specialization in computing and software development.</p>
+<h4>Key technical skills</h4>
+<ul>
+  <li><strong>Analytical foundations:</strong> command of <strong>Calculus</strong> and <strong>Statistics</strong>, along with logic and mathematics, essential for effective problem-solving.</li>
+  <li><strong>Software development:</strong> programming, data structures and <strong>algorithms</strong>, with experience in <strong>OOP</strong> (Java/C++) and Front-End development (JavaScript, React, Next.js).</li>
+  <li><strong>Systems:</strong> databases (<strong>SQL/NoSQL</strong>), networks, operating systems, <strong>cybersecurity</strong> and computer architecture.</li>
+  <li><strong>Software engineering:</strong> <strong>design patterns</strong>, <strong>UML</strong> modeling and project management.</li>
+</ul>
+<h4>Professional value</h4>
+<ul>
+  <li>Active participation in team development projects, applying <strong>agile methodologies</strong> and UML modeling.</li>
+  <li>Proven ability for deep problem analysis and effective response to adversity.</li>
+  <li>My value lies in merging <strong>analytical rigor</strong> with technical skill, ensuring the delivery of <strong>scalable solutions</strong>.</li>
+</ul>
+`,
+      courses: [],
+    },
+    {
       institution: 'University of Helsinki (Finland)',
       url: 'https://fullstackopen.com/en/',
       area: 'FullStackOpen (University Certification)',
       studyType: 'Diploma',
       startDate: null,
-      endDate: '09-30-2025',
+      endDate: '01-12-2026',
       details: `
 <p>The <strong>FullStackOpen</strong> program by the <strong>University of Helsinki</strong> is a free, internationally recognized university certification in modern FullStack web development, backed by the prestigious institutions that support it. Focused on teaching the most relevant technologies in web development, with a job-oriented approach and agile methodologies.</p>
 <div data-gallery="/images/education/fullstackopen.png" data-alt="FullStackOpen - University of Helsinki"></div>
@@ -133,33 +162,6 @@ export const cv = {
           url: 'https://studies.cs.helsinki.fi/stats/api/certificate/fullstackopen/en/525ba9e396dc76e8602e0022f34eb6e1',
         },
       ],
-    },
-    {
-      institution: 'Andrés Bello Catholic University',
-      url: 'https://www.ucab.edu.ve/',
-      area: 'Computer Engineering',
-      studyType: 'University',
-      startDate: null,
-      endDate: null,
-      details: `
-<p><strong>Andrés Bello Catholic University (UCAB)</strong> is one of the most prestigious private universities in Venezuela. I am currently pursuing a degree in <strong>Computer Engineering</strong>, an education that gives me a solid foundation in software engineering and analytical problem-solving.</p>
-<h4>What it is</h4>
-<p>A comprehensive education that combines engineering foundations with a specialization in computing and software development.</p>
-<h4>Key technical skills</h4>
-<ul>
-  <li><strong>Analytical foundations:</strong> command of <strong>Calculus</strong> and <strong>Statistics</strong>, along with logic and mathematics, essential for effective problem-solving.</li>
-  <li><strong>Software development:</strong> programming, data structures and <strong>algorithms</strong>, with experience in <strong>OOP</strong> (Java/C++) and Front-End development (JavaScript, React, Next.js).</li>
-  <li><strong>Systems:</strong> databases (<strong>SQL/NoSQL</strong>), networks, operating systems, <strong>cybersecurity</strong> and computer architecture.</li>
-  <li><strong>Software engineering:</strong> <strong>design patterns</strong>, <strong>UML</strong> modeling and project management.</li>
-</ul>
-<h4>Professional value</h4>
-<ul>
-  <li>Active participation in team development projects, applying <strong>agile methodologies</strong> and UML modeling.</li>
-  <li>Proven ability for deep problem analysis and effective response to adversity.</li>
-  <li>My value lies in merging <strong>analytical rigor</strong> with technical skill, ensuring the delivery of <strong>scalable solutions</strong>.</li>
-</ul>
-`,
-      courses: [],
     },
   ],
   awards: [],
@@ -445,12 +447,7 @@ export const cv = {
   ],
   publications: [],
   skills: [
-    'HTML',
-    'CSS',
-    'JavaScript',
     'TypeScript',
-    'Sass',
-    'Bootstrap',
     'Tailwind',
     'Node.js',
     'React',
@@ -462,7 +459,14 @@ export const cv = {
     'PostgreSQL',
     'Python',
     'Git',
-    'Alteryx Designer',
+    'Express.js',
+    'MongoDB',
+    'Supabase',
+    'Redis',
+    'GraphQL',
+    'Vitest',
+    'Playwright',
+    'GitHub Actions',
   ],
   languages: [
     { language: 'Spanish', fluency: 'Level C2 (Native)' },
@@ -480,24 +484,95 @@ export const cv = {
         'Installable web app to convert the Venezuelan Bolívar exchange rates, bringing the official BCV rate and the parallel-market rate together in one place. It includes a currency converter, a bill splitter and a wallet for the control of your finances, with your data synced in the cloud.',
       details: `
 <p>A complete personal project: an <strong>installable web app (PWA)</strong> to check and work with the <strong>Venezuelan Bolívar</strong> exchange rates in real time, solving a real day-to-day problem in Venezuela.</p>
+<p>In Venezuela, knowing what something really costs means checking several rates and doing the math by hand. Here you have <strong>the official and parallel-market rates in one place</strong>, convert the amount instantly and decide with clear numbers. Out for dinner with friends? It also splits the bill, VAT and tip included, so everyone pays their share.</p>
+<p>And it goes beyond converting: it lets you <strong>keep track of your money</strong> in Bs, USD and EUR, see where it goes and set some aside for your goals. You install it like any other app, you can check the last known rate even without internet and, once you sign in, your wallet is available on all your devices.</p>
 <h4>What I built</h4>
 <ul>
   <li><strong>Custom Python scraper</strong>: fetches the official <strong>BCV</strong> rate and computes the <strong>median of Binance P2P</strong> over the top 20 verified merchants, preventing outliers from distorting the real market price.</li>
   <li><strong>Converter and bill splitter</strong>: conversion between Bs, USD and EUR, and splitting the bill among several people including VAT and tip proportionally.</li>
   <li><strong>Personal wallet</strong>: managing accounts, income and expenses with categories, statistics and transfers with automatic conversion.</li>
+  <li><strong>Financial planning</strong>: monthly budgets, savings plans with goals, shopping lists and AI-generated advice based on your history.</li>
   <li><strong>Authentication and cloud</strong> with <strong>Supabase</strong>, local-to-cloud data migration and rate-history caching in <strong>Redis</strong>.</li>
 </ul>
 <div data-gallery="/images/projects/bolivar-convert/1.png|/images/projects/bolivar-convert/2.png|/images/projects/bolivar-convert/3.png" data-alt="Bolívar Convert"></div>
-<h4>The value for the user</h4>
-<ul>
-  <li><strong>One reliable source</strong>: brings the official rate (BCV) and the parallel-market rate together in one place, always up to date.</li>
-  <li><strong>Useful offline</strong>: being installable (PWA), it works like a native app and keeps running even with no internet.</li>
-  <li><strong>Everyday tools</strong>: convert amounts instantly, split the bill among several people and track your finances in Bs, USD and EUR.</li>
-  <li><strong>Your data on every device</strong>: cloud sync keeps your wallet and history available wherever you sign in.</li>
-</ul>
 `,
       highlights: ['Next.js', 'TypeScript', 'Python', 'Supabase', 'PWA'],
       url: 'https://bolivar-convert.vercel.app',
+    },
+    {
+      name: 'RICE(0)',
+      type: ProjectType.Primary,
+      github: 'https://github.com/mickel-arroz/rice-zero',
+      description:
+        'Got a great idea but no clue where to start? Drop it here just as it comes: you organize it as a tree and AI hands it back as a clear plan, with tasks and criteria to know when it is done. From idea to plan, without the hassle.',
+      details: `
+<p>Plenty of good ideas end up forgotten in a phone note because going from <strong>I just thought of something</strong> to <strong>I know how to build it</strong> is hard. RICE(0) was born to lend a hand right there: an <strong>installable app (PWA)</strong> designed for the phone first, so you can write the idea down wherever it catches you.</p>
+<p>It lets you <strong>go from a loose idea to a plan that can be built</strong>: what will be done, in what order and how to know it is finished. The AI does not just answer, it also asks about what you left up in the air, so you end up understanding your own idea better.</p>
+<p>That <strong>opens the door to more people</strong>. Planning software well usually takes experience, and here a student or someone starting a business can begin with an organized plan instead of a blank page. Getting everything clear before writing code also helps save time and money, and your ideas remain yours: only you see your projects.</p>
+<h4>What I built</h4>
+<ul>
+  <li><strong>Tree editor</strong>: two views of the same ideas, a text outline and an <strong>interactive canvas</strong> with automatic layout.</li>
+  <li><strong>AI analysis</strong>: generates a spec and tickets with verifiable criteria, exportable as a Markdown prompt.</li>
+  <li><strong>Versions and history</strong>: each project supports independent versions and keeps its previous analyses.</li>
+  <li><strong>Swappable backend</strong>: a ports and adapters architecture that allows switching between <strong>Neon</strong> and <strong>Supabase</strong> without touching the application code.</li>
+</ul>
+<h4>Technical quality</h4>
+<ul>
+  <li>Per-user data isolation with <strong>RLS</strong> policies in PostgreSQL.</li>
+  <li>Unit and contract tests with <strong>Vitest</strong>, and end-to-end tests with <strong>Playwright</strong>.</li>
+  <li>Documented architecture decisions (ADR).</li>
+</ul>
+`,
+      highlights: ['Next.js', 'TypeScript', 'PostgreSQL', 'AI', 'PWA'],
+      url: 'https://rice-zero.vercel.app',
+    },
+    {
+      name: 'To-Do Priority',
+      type: ProjectType.Primary,
+      github: 'https://github.com/mickel-arroz/to-do-priority',
+      description:
+        'For those days when you have a thousand things on your plate and no idea which one to tackle first. It helps you separate the urgent from the important, build up your habits and focus with Pomodoro, with daily AI advice based on what you are actually doing.',
+      details: `
+<p>We have all ended a day exhausted, feeling we made no progress on what matters. To-Do Priority is an <strong>installable app (PWA)</strong> that tackles that problem: instead of giving you another endless list, it helps you decide <strong>what comes first</strong> and what can wait.</p>
+<p>By seeing your tasks sorted by priority, you <strong>take off the weight of keeping everything in your head</strong> and can focus on one thing at a time. It works whether you study, work or do both: tasks, habits and focus live in the same place.</p>
+<p>It also helps you <strong>stay consistent without punishing yourself</strong>: days when a habit asked nothing of you do not break your streak. And every day you get a little push with advice that comes from your own tasks and habits, not from generic quotes.</p>
+<h4>What I built</h4>
+<ul>
+  <li><strong>Eisenhower matrix</strong>: tasks sorted into four priority levels, with support for recurring tasks.</li>
+  <li><strong>Habits with streaks</strong>: progress is calculated from the tasks linked to each habit.</li>
+  <li><strong>AI advice</strong>: <strong>Gemini</strong> generates daily recommendations in Spanish and English; if it is unavailable, the app keeps working.</li>
+  <li><strong>Pomodoro</strong>, light/dark mode and a bilingual interface.</li>
+</ul>
+<h4>Technical quality</h4>
+<ul>
+  <li>Authentication with <strong>Supabase</strong> and Google, with the session in httpOnly cookies.</li>
+  <li>Protected custom API, with <strong>RLS</strong> as a second security layer.</li>
+  <li>Tests with <strong>Vitest</strong> and <strong>Playwright</strong>.</li>
+</ul>
+`,
+      highlights: ['Next.js', 'TypeScript', 'Supabase', 'AI', 'PWA'],
+      url: 'https://rice-to-do-priority.vercel.app',
+    },
+    {
+      name: 'Rice Tech News',
+      type: ProjectType.Primary,
+      github: 'https://github.com/mickel-arroz/rice-tech-news',
+      description:
+        'Catch up on technology over a cup of coffee. Every day it gathers the highlights from Hacker News, TechCrunch, The Verge and Ars Technica, and AI sums them up in Spanish and English, plain and clear, with their sources.',
+      details: `
+<p>Technology moves fast, and much of the news comes out first in English, scattered across many sites. Rice Tech News does the homework for you: it gathers everything, sums it up and leaves it ready <strong>in Spanish and English</strong>, with a cool cyberpunk terminal look. Best of all, <strong>it updates itself</strong>.</p>
+<p>Instead of checking four sites, <strong>you read a single summary and get on with your day</strong>. If you missed something, the last 7 days are there, and you do not need an account: just come in and read.</p>
+<p>Its greatest value is that it <strong>breaks the language barrier</strong>: people who are not yet fluent in English can also find out what is going on in the tech world. And since every story links to its original sources, you can check the information yourself instead of relying only on what the AI says.</p>
+<h4>How it works</h4>
+<ul>
+  <li><strong>Continuous collection</strong>: a <strong>GitHub Actions</strong> process gathers news every hour and avoids duplicates.</li>
+  <li><strong>AI summary</strong>: <strong>Gemini</strong> groups the news of the day into stories and summarizes them in both languages.</li>
+  <li><strong>Fault tolerance</strong>: several daily attempts and fallback models if the AI is overloaded.</li>
+  <li><strong>Lightweight site</strong>: a static <strong>Astro</strong> page with a <strong>React</strong> island and data in <strong>Redis</strong>.</li>
+</ul>
+`,
+      highlights: ['Astro', 'React', 'TypeScript', 'Redis', 'AI'],
+      url: 'https://rice-tech-news.vercel.app',
     },
     {
       name: 'Ecommerce BackEnd',
@@ -642,7 +717,7 @@ export const cv = {
   openGraph: {
     titleOG: 'Portfolio - Mickel Arroz',
     description:
-      "A pleasure! I'm Mickel Arroz, a technology lover and Computer Engineering student. This is my professional portfolio. I hope you enjoy it. Don't be shy, reach out!",
+      "A pleasure! I'm Mickel Arroz, a technology lover and Software Engineer. This is my professional portfolio. I hope you enjoy it. Don't be shy, reach out!",
     url: 'https://portfolio-mickel-arroz.vercel.app/',
     previewImage: '/images/pagePreview.png',
   },

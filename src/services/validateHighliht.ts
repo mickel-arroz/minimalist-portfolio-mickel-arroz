@@ -15,6 +15,8 @@ export function validateHighlight(highlight: string): string {
     case 'Alteryx Designer':
       return 'Alteryx';
     case 'Jest':
+    case 'Vitest':
+    case 'Playwright':
     case 'Testing':
       return 'Test';
     case 'Patrones de Diseño':

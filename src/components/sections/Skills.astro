@@ -1,17 +1,21 @@
 ---
 import Section from "@/components/Section.astro";
 
-import { skills } from "@cv";
+import T from "@/components/i18n/T.astro";
+import { cvEs, cvEn } from "@cv";
 
 import { SKILLS_ICONS } from "@/records.astro";
 import { validateHighlight } from "@/services/validateHighliht";
+
+const skills = cvEs.skills;
+const skillsEn = cvEn.skills;
 ---
 
 {
   skills.length ? (
     <Section title="Habilidades" titleKey="section.skills">
       <ul class="section__list">
-        {skills.map((name) => {
+        {skills.map((name, index) => {
           const iconName = validateHighlight(name);
           let IconFinal;
           const Icon =
@@ -23,7 +27,7 @@ import { validateHighlight } from "@/services/validateHighliht";
             <li class="list__element">
               <span class="footer__list__element">
                 {IconFinal && <Icon />}
-                {name}
+                <T es={name} en={skillsEn[index] ?? name} />
               </span>
             </li>
           );
